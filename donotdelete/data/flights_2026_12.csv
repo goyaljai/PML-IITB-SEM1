@@ -4574,3 +4574,69 @@ Schema_Version,Scrape_Timestamp,Days_to_Departure,Departure_Date,Day_of_Week,Boo
 4,2026-12-05 09:12:15,60,2027-02-03,Wednesday,Saturday,7:15 AM,2027-02-03T07:15:00,7,8:35 AM,2027-02-03T08:35:00,0,0,HYD,BLR,IndiGo,,Airbus A321neo,80,0,,,0,46,-6,14,fast-flights,Best,5032,49000,INR,economy,20261205T031705Z
 4,2026-12-05 09:12:15,60,2027-02-03,Wednesday,Saturday,7:15 AM,2027-02-03T07:15:00,7,8:35 AM,2027-02-03T08:35:00,0,0,HYD,BLR,IndiGo,,Airbus A321neo,80,0,,,0,46,-6,14,fast-flights,Cheapest,5032,49000,INR,economy,20261205T031705Z
 4,2026-12-05 09:12:15,60,2027-02-03,Wednesday,Saturday,9:35 PM,2027-02-03T21:35:00,21,10:55 PM,2027-02-03T22:55:00,0,0,HYD,BLR,IndiGo,,Airbus A321neo,80,0,,,0,46,-6,14,fast-flights,Median,5413,49000,INR,economy,20261205T031705Z
+4,2026-12-05 11:47:55,1,2026-12-06,Sunday,Saturday,,,,,,1,0,HYD,BOM,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 11:48:36,3,2026-12-08,Tuesday,Saturday,,,,,,0,0,HYD,BOM,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 11:49:08,7,2026-12-12,Saturday,Saturday,10:00 PM,2026-12-12T22:00:00,22,11:40 PM,2026-12-12T23:40:00,1,0,HYD,BOM,IndiGo,,Airbus A321neo,100,0,,,0,57,-3,14,fast-flights,Best,6324,59000,INR,economy,20261205T061705Z
+4,2026-12-05 11:49:08,7,2026-12-12,Saturday,Saturday,10:00 PM,2026-12-12T22:00:00,22,11:40 PM,2026-12-12T23:40:00,1,0,HYD,BOM,IndiGo,,Airbus A321neo,100,0,,,0,57,-3,14,fast-flights,Cheapest,6324,59000,INR,economy,20261205T061705Z
+4,2026-12-05 11:49:08,7,2026-12-12,Saturday,Saturday,12:30 PM,2026-12-12T12:30:00,12,2:15 PM,2026-12-12T14:15:00,1,0,HYD,BOM,IndiGo,,Airbus A321neo,105,0,,,0,57,-3,14,fast-flights,Median,7374,59000,INR,economy,20261205T061705Z
+4,2026-12-05 11:51:09,60,2027-02-03,Wednesday,Saturday,,,,,,0,0,HYD,BOM,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 11:51:47,1,2026-12-06,Sunday,Saturday,,,,,,1,0,HYD,CCU,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 11:52:14,3,2026-12-08,Tuesday,Saturday,9:50 PM,2026-12-08T21:50:00,21,11:55 PM,2026-12-08T23:55:00,0,0,HYD,CCU,IndiGo,,Airbus A321neo,125,0,,,0,87,-4,8,fast-flights,Best,9192,91000,INR,economy,20261205T061705Z
+4,2026-12-05 11:52:14,3,2026-12-08,Tuesday,Saturday,9:50 PM,2026-12-08T21:50:00,21,11:55 PM,2026-12-08T23:55:00,0,0,HYD,CCU,IndiGo,,Airbus A321neo,125,0,,,0,87,-4,8,fast-flights,Cheapest,9192,91000,INR,economy,20261205T061705Z
+4,2026-12-05 11:52:14,3,2026-12-08,Tuesday,Saturday,9:45 AM,2026-12-08T09:45:00,9,1:40 PM,2026-12-08T13:40:00,0,0,HYD,CCU,IndiGo,,Airbus A321neo,165,1,IXR,70,0,111,22,8,fast-flights,Median,20282,91000,INR,economy,20261205T061705Z
+4,2026-12-05 11:52:46,7,2026-12-12,Saturday,Saturday,,,,,,1,0,HYD,CCU,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 11:53:19,14,2026-12-19,Saturday,Saturday,,,,,,1,0,HYD,CCU,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 11:53:59,30,2027-01-04,Monday,Saturday,,,,,,0,0,HYD,CCU,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 11:54:31,60,2027-02-03,Wednesday,Saturday,,,,,,0,0,HYD,CCU,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 11:55:10,1,2026-12-06,Sunday,Saturday,7:10 AM,2026-12-06T07:10:00,7,4:10 PM,2026-12-06T16:10:00,1,0,HYD,COK,IndiGo,,Airbus A321neo,160,1,MAA,380,0,100,47,8,fast-flights,Best,14639,68000,INR,economy,20261205T061705Z
+4,2026-12-05 11:55:10,1,2026-12-06,Sunday,Saturday,7:10 AM,2026-12-06T07:10:00,7,4:10 PM,2026-12-06T16:10:00,1,0,HYD,COK,IndiGo,,Airbus A321neo,160,1,MAA,380,0,100,47,8,fast-flights,Cheapest,14639,68000,INR,economy,20261205T061705Z
+4,2026-12-05 11:55:10,1,2026-12-06,Sunday,Saturday,9:25 AM,2026-12-06T09:25:00,9,1:45 PM,2026-12-06T13:45:00,1,0,HYD,COK,IndiGo,,Airbus A321neo,145,1,BLR,115,0,84,24,8,fast-flights,Median,16022,68000,INR,economy,20261205T061705Z
+4,2026-12-05 11:55:44,3,2026-12-08,Tuesday,Saturday,,,,,,0,0,HYD,COK,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 11:56:26,7,2026-12-12,Saturday,Saturday,,,,,,1,0,HYD,COK,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 11:57:11,14,2026-12-19,Saturday,Saturday,,,,,,1,0,HYD,COK,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 11:57:41,30,2027-01-04,Monday,Saturday,7:10 PM,2027-01-04T19:10:00,19,11:00 PM,2027-01-04T23:00:00,0,0,HYD,COK,IndiGo,,Airbus A321neo,155,1,MAA,75,0,95,40,6,fast-flights,Best,11205,68000,INR,economy,20261205T061705Z
+4,2026-12-05 11:57:41,30,2027-01-04,Monday,Saturday,7:10 PM,2027-01-04T19:10:00,19,11:00 PM,2027-01-04T23:00:00,0,0,HYD,COK,IndiGo,,Airbus A321neo,155,1,MAA,75,0,95,40,6,fast-flights,Cheapest,11205,68000,INR,economy,20261205T061705Z
+4,2026-12-05 11:57:41,30,2027-01-04,Monday,Saturday,8:45 PM,2027-01-04T20:45:00,20,9:15 AM,2027-01-05T09:15:00,0,1,HYD,COK,SriLankan,,Airbus A320,185,1,CMB,565,0,194,185,6,fast-flights,Median,24919,68000,INR,economy,20261205T061705Z
+4,2026-12-05 11:58:23,60,2027-02-03,Wednesday,Saturday,,,,,,0,0,HYD,COK,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 11:58:54,1,2026-12-06,Sunday,Saturday,,,,,,1,0,HYD,DEL,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 11:59:34,3,2026-12-08,Tuesday,Saturday,,,,,,0,0,HYD,DEL,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:00:08,7,2026-12-12,Saturday,Saturday,,,,,,1,0,HYD,DEL,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:00:50,14,2026-12-19,Saturday,Saturday,,,,,,1,0,HYD,DEL,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:01:24,30,2027-01-04,Monday,Saturday,,,,,,0,0,HYD,DEL,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:01:57,60,2027-02-03,Wednesday,Saturday,,,,,,0,0,HYD,DEL,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:02:33,1,2026-12-06,Sunday,Saturday,,,,,,1,0,HYD,IDR,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:03:17,3,2026-12-08,Tuesday,Saturday,,,,,,0,0,HYD,IDR,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:04:02,7,2026-12-12,Saturday,Saturday,,,,,,1,0,HYD,IDR,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:04:43,14,2026-12-19,Saturday,Saturday,,,,,,1,0,HYD,IDR,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:05:15,30,2027-01-04,Monday,Saturday,,,,,,0,0,HYD,IDR,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:05:57,60,2027-02-03,Wednesday,Saturday,,,,,,0,0,HYD,IDR,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:06:42,1,2026-12-06,Sunday,Saturday,,,,,,1,0,HYD,IXC,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:07:29,3,2026-12-08,Tuesday,Saturday,9:00 PM,2026-12-08T21:00:00,21,7:55 AM,2026-12-09T07:55:00,0,1,HYD,IXC,IndiGo,,Airbus A320neo,205,1,JAI,450,0,127,18,1,fast-flights,Best,18720,108000,INR,economy,20261205T061705Z
+4,2026-12-05 12:07:29,3,2026-12-08,Tuesday,Saturday,9:00 PM,2026-12-08T21:00:00,21,7:55 AM,2026-12-09T07:55:00,0,1,HYD,IXC,IndiGo,,Airbus A320neo,205,1,JAI,450,0,127,18,1,fast-flights,Cheapest,18720,108000,INR,economy,20261205T061705Z
+4,2026-12-05 12:08:59,14,2026-12-19,Saturday,Saturday,,,,,,1,0,HYD,IXC,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:09:38,30,2027-01-04,Monday,Saturday,,,,,,0,0,HYD,IXC,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:10:17,60,2027-02-03,Wednesday,Saturday,,,,,,0,0,HYD,IXC,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:10:57,1,2026-12-06,Sunday,Saturday,,,,,,1,0,HYD,JAI,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:11:33,3,2026-12-08,Tuesday,Saturday,9:40 AM,2026-12-08T09:40:00,9,11:45 AM,2026-12-08T11:45:00,0,0,HYD,JAI,IndiGo,,Airbus A321neo,125,0,,,0,79,,4,fast-flights,Best,9320,,INR,economy,20261205T061705Z
+4,2026-12-05 12:11:33,3,2026-12-08,Tuesday,Saturday,9:40 AM,2026-12-08T09:40:00,9,11:45 AM,2026-12-08T11:45:00,0,0,HYD,JAI,IndiGo,,Airbus A321neo,125,0,,,0,79,,4,fast-flights,Cheapest,9320,,INR,economy,20261205T061705Z
+4,2026-12-05 12:12:17,7,2026-12-12,Saturday,Saturday,,,,,,1,0,HYD,JAI,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:12:53,14,2026-12-19,Saturday,Saturday,7:10 AM,2026-12-19T07:10:00,7,1:15 PM,2026-12-19T13:15:00,1,0,HYD,JAI,IndiGo,,Airbus A321neo,160,1,IDR,205,0,99,,3,fast-flights,Best,11672,,INR,economy,20261205T061705Z
+4,2026-12-05 12:12:53,14,2026-12-19,Saturday,Saturday,7:10 AM,2026-12-19T07:10:00,7,1:15 PM,2026-12-19T13:15:00,1,0,HYD,JAI,IndiGo,,Airbus A321neo,160,1,IDR,205,0,99,,3,fast-flights,Cheapest,11672,,INR,economy,20261205T061705Z
+4,2026-12-05 12:13:19,30,2027-01-04,Monday,Saturday,7:10 AM,2027-01-04T07:10:00,7,1:15 PM,2027-01-04T13:15:00,0,0,HYD,JAI,IndiGo,,Airbus A321neo,160,1,IDR,205,0,99,,3,fast-flights,Best,9525,,INR,economy,20261205T061705Z
+4,2026-12-05 12:13:19,30,2027-01-04,Monday,Saturday,7:10 AM,2027-01-04T07:10:00,7,1:15 PM,2027-01-04T13:15:00,0,0,HYD,JAI,IndiGo,,Airbus A321neo,160,1,IDR,205,0,99,,3,fast-flights,Cheapest,9525,,INR,economy,20261205T061705Z
+4,2026-12-05 12:13:19,30,2027-01-04,Monday,Saturday,10:20 AM,2027-01-04T10:20:00,10,12:15 PM,2027-01-04T12:15:00,0,0,HYD,JAI,IndiGo,,Airbus A320neo,115,0,,,0,83,,3,fast-flights,Median,10370,,INR,economy,20261205T061705Z
+4,2026-12-05 12:13:51,60,2027-02-03,Wednesday,Saturday,7:05 AM,2027-02-03T07:05:00,7,1:15 PM,2027-02-03T13:15:00,0,0,HYD,JAI,IndiGo,,Airbus A321neo,165,1,IDR,205,0,101,,4,fast-flights,Best,7070,,INR,economy,20261205T061705Z
+4,2026-12-05 12:13:51,60,2027-02-03,Wednesday,Saturday,7:05 AM,2027-02-03T07:05:00,7,1:15 PM,2027-02-03T13:15:00,0,0,HYD,JAI,IndiGo,,Airbus A321neo,165,1,IDR,205,0,101,,4,fast-flights,Cheapest,7070,,INR,economy,20261205T061705Z
+4,2026-12-05 12:13:51,60,2027-02-03,Wednesday,Saturday,4:00 AM,2027-02-03T04:00:00,4,7:20 PM,2027-02-03T19:20:00,0,0,HYD,JAI,Etihad,,Boeing 777,435,1,AUH,485,0,394,,4,fast-flights,Median,29399,,INR,economy,20261205T061705Z
+4,2026-12-05 12:14:37,1,2026-12-06,Sunday,Saturday,,,,,,1,0,HYD,LKO,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:15:22,3,2026-12-08,Tuesday,Saturday,,,,,,0,0,HYD,LKO,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:15:52,7,2026-12-12,Saturday,Saturday,12:45 PM,2026-12-12T12:45:00,12,2:40 PM,2026-12-12T14:40:00,1,0,HYD,LKO,IndiGo,,Airbus A321neo,115,0,,,0,79,-4,3,fast-flights,Best,9237,82000,INR,economy,20261205T061705Z
+4,2026-12-05 12:15:52,7,2026-12-12,Saturday,Saturday,12:45 PM,2026-12-12T12:45:00,12,2:40 PM,2026-12-12T14:40:00,1,0,HYD,LKO,IndiGo,,Airbus A321neo,115,0,,,0,79,-4,3,fast-flights,Cheapest,9237,82000,INR,economy,20261205T061705Z
+4,2026-12-05 12:15:52,7,2026-12-12,Saturday,Saturday,7:35 AM,2026-12-12T07:35:00,7,9:30 AM,2026-12-12T09:30:00,1,0,HYD,LKO,IndiGo,,Airbus A321neo,115,0,,,0,79,-4,3,fast-flights,Median,9736,82000,INR,economy,20261205T061705Z
+4,2026-12-05 12:16:27,14,2026-12-19,Saturday,Saturday,,,,,,1,0,HYD,LKO,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261205T061705Z
+4,2026-12-05 12:16:53,30,2027-01-04,Monday,Saturday,8:45 PM,2027-01-04T20:45:00,20,3:00 PM,2027-01-05T15:00:00,0,1,HYD,LKO,SriLankan,,Airbus A320,395,2,CMB,,0,433,428,3,fast-flights,Best,70715,82000,INR,economy,20261205T061705Z
+4,2026-12-05 12:16:53,30,2027-01-04,Monday,Saturday,8:45 PM,2027-01-04T20:45:00,20,3:00 PM,2027-01-05T15:00:00,0,1,HYD,LKO,SriLankan,,Airbus A320,395,2,CMB,,0,433,428,3,fast-flights,Cheapest,70715,82000,INR,economy,20261205T061705Z
+4,2026-12-05 12:16:53,30,2027-01-04,Monday,Saturday,9:15 PM,2027-01-04T21:15:00,21,1:25 PM,2027-01-05T13:25:00,0,1,HYD,LKO,Etihad,,Airbus A321neo,555,2,AUH,160,0,458,459,3,fast-flights,Median,80598,82000,INR,economy,20261205T061705Z
+4,2026-12-05 12:17:16,60,2027-02-03,Wednesday,Saturday,10:15 AM,2027-02-03T10:15:00,10,6:25 AM,2027-02-04T06:25:00,0,1,HYD,LKO,SriLankan,,Airbus A320,390,2,CMB,110,0,405,394,2,fast-flights,Best,40265,82000,INR,economy,20261205T061705Z
+4,2026-12-05 12:17:16,60,2027-02-03,Wednesday,Saturday,10:15 AM,2027-02-03T10:15:00,10,6:25 AM,2027-02-04T06:25:00,0,1,HYD,LKO,SriLankan,,Airbus A320,390,2,CMB,110,0,405,394,2,fast-flights,Cheapest,40265,82000,INR,economy,20261205T061705Z
+4,2026-12-05 12:17:16,60,2027-02-03,Wednesday,Saturday,9:25 PM,2027-02-03T21:25:00,21,11:00 AM,2027-02-04T11:00:00,0,1,HYD,LKO,Emirates,,Boeing 777,450,1,DXB,365,0,429,423,2,fast-flights,Median,69898,82000,INR,economy,20261205T061705Z

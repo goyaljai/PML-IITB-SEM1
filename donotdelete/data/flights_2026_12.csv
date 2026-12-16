@@ -15956,3 +15956,8 @@ Schema_Version,Scrape_Timestamp,Days_to_Departure,Departure_Date,Day_of_Week,Boo
 4,2026-12-16 18:12:07,14,2026-12-30,Wednesday,Wednesday,,,,,,0,0,BOM,PNQ,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261216T121705Z
 4,2026-12-16 18:12:57,30,2027-01-15,Friday,Wednesday,,,,,,0,0,BOM,PNQ,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261216T121705Z
 4,2026-12-16 18:13:31,60,2027-02-14,Sunday,Wednesday,,,,,,1,0,BOM,PNQ,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261216T121705Z
+4,2026-12-16 20:48:31,3,2026-12-19,Saturday,Wednesday,,,,,,1,0,BOM,STV,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261216T151705Z
+4,2026-12-16 20:58:33,60,2027-02-14,Sunday,Wednesday,9:55 AM,2027-02-14T09:55:00,9,7:05 PM,2027-02-14T19:05:00,1,0,CCU,AMD,IndiGo,,Airbus A321neo,225,1,LKO,325,0,172,26,4,fast-flights,Best,7661,136000,INR,economy,20261216T151705Z
+4,2026-12-16 20:58:33,60,2027-02-14,Sunday,Wednesday,9:55 AM,2027-02-14T09:55:00,9,7:05 PM,2027-02-14T19:05:00,1,0,CCU,AMD,IndiGo,,Airbus A321neo,225,1,LKO,325,0,172,26,4,fast-flights,Cheapest,7661,136000,INR,economy,20261216T151705Z
+4,2026-12-16 20:58:33,60,2027-02-14,Sunday,Wednesday,9:30 PM,2027-02-14T21:30:00,21,,,1,0,CCU,AMD,IndiGo,,Airbus A321neo,175,0,,,0,132,-3,4,fast-flights,Median,9281,136000,INR,economy,20261216T151705Z
+4,2026-12-16 21:03:57,3,2026-12-19,Saturday,Wednesday,,,,,,1,0,CCU,BOM,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261216T151705Z

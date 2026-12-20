@@ -16250,3 +16250,15 @@ Schema_Version,Scrape_Timestamp,Days_to_Departure,Departure_Date,Day_of_Week,Boo
 4,2026-12-20 15:31:21,7,2026-12-27,Sunday,Sunday,6:55 AM,2026-12-27T06:55:00,6,9:05 AM,2026-12-27T09:05:00,1,0,IDR,CCU,IndiGo,,Airbus A320neo,130,0,,,0,100,,2,fast-flights,Best,15902,,INR,economy,20261220T091705Z
 4,2026-12-20 15:31:21,7,2026-12-27,Sunday,Sunday,6:55 AM,2026-12-27T06:55:00,6,9:05 AM,2026-12-27T09:05:00,1,0,IDR,CCU,IndiGo,,Airbus A320neo,130,0,,,0,100,,2,fast-flights,Cheapest,15902,,INR,economy,20261220T091705Z
 4,2026-12-20 15:31:21,7,2026-12-27,Sunday,Sunday,9:55 PM,2026-12-27T21:55:00,21,7:55 PM,2026-12-28T19:55:00,1,1,IDR,CCU,Air India,,Airbus A320neo,595,2,DEL,300,0,595,,2,fast-flights,Median,115362,,INR,economy,20261220T091705Z
+4,2026-12-20 18:06:24,14,2027-01-03,Sunday,Sunday,7:15 AM,2027-01-03T07:15:00,7,8:45 AM,2027-01-03T08:45:00,1,0,IDR,DEL,IndiGo,,Airbus A321neo,90,0,,,0,63,-7,8,fast-flights,Best,6802,68000,INR,economy,20261220T121705Z
+4,2026-12-20 18:06:24,14,2027-01-03,Sunday,Sunday,7:15 AM,2027-01-03T07:15:00,7,8:45 AM,2027-01-03T08:45:00,1,0,IDR,DEL,IndiGo,,Airbus A321neo,90,0,,,0,63,-7,8,fast-flights,Cheapest,6802,68000,INR,economy,20261220T121705Z
+4,2026-12-20 18:06:24,14,2027-01-03,Sunday,Sunday,2:10 PM,2027-01-03T14:10:00,14,3:40 PM,2027-01-03T15:40:00,1,0,IDR,DEL,IndiGo,,Airbus A320neo,90,0,,,0,68,0,8,fast-flights,Median,11737,68000,INR,economy,20261220T121705Z
+4,2026-12-20 18:15:34,60,2027-02-18,Thursday,Sunday,,,,,,0,0,IDR,IXC,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261220T121705Z
+4,2026-12-20 18:16:20,1,2026-12-21,Monday,Sunday,,,,,,0,0,IDR,JAI,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261220T121705Z
+4,2026-12-20 18:16:51,3,2026-12-23,Wednesday,Sunday,9:40 PM,2026-12-23T21:40:00,21,7:55 AM,2026-12-24T07:55:00,0,1,IDR,JAI,IndiGo,,Airbus A321neo,145,1,DEL,470,0,98,,3,fast-flights,Best,10824,,INR,economy,20261220T121705Z
+4,2026-12-20 18:16:51,3,2026-12-23,Wednesday,Sunday,9:40 PM,2026-12-23T21:40:00,21,7:55 AM,2026-12-24T07:55:00,0,1,IDR,JAI,IndiGo,,Airbus A321neo,145,1,DEL,470,0,98,,3,fast-flights,Cheapest,10824,,INR,economy,20261220T121705Z
+4,2026-12-20 18:16:51,3,2026-12-23,Wednesday,Sunday,12:25 PM,2026-12-23T12:25:00,12,4:40 PM,2026-12-23T16:40:00,0,0,IDR,JAI,IndiGo,,Airbus A321neo,145,1,DEL,110,0,102,,3,fast-flights,Median,13506,,INR,economy,20261220T121705Z
+4,2026-12-20 18:17:37,7,2026-12-27,Sunday,Sunday,,,,,,1,0,IDR,JAI,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261220T121705Z
+4,2026-12-20 18:20:52,3,2026-12-23,Wednesday,Sunday,,,,,,0,0,IDR,LKO,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261220T121705Z
+4,2026-12-20 18:22:51,30,2027-01-19,Tuesday,Sunday,,,,,,0,0,IDR,LKO,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261220T121705Z
+4,2026-12-20 18:31:44,60,2027-02-18,Thursday,Sunday,,,,,,0,0,IDR,PNQ,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261220T121705Z

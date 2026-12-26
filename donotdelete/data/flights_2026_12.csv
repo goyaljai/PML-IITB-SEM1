@@ -17011,3 +17011,4 @@ Schema_Version,Scrape_Timestamp,Days_to_Departure,Departure_Date,Day_of_Week,Boo
 4,2026-12-26 18:09:08,7,2027-01-02,Saturday,Saturday,7:15 AM,2027-01-02T07:15:00,7,12:35 PM,2027-01-02T12:35:00,1,0,IDR,LKO,IndiGo,,Airbus A321neo,165,1,DEL,155,0,112,,3,fast-flights,Best,7787,,INR,economy,20261226T121706Z
 4,2026-12-26 18:09:08,7,2027-01-02,Saturday,Saturday,7:15 AM,2027-01-02T07:15:00,7,12:35 PM,2027-01-02T12:35:00,1,0,IDR,LKO,IndiGo,,Airbus A321neo,165,1,DEL,155,0,112,,3,fast-flights,Cheapest,7787,,INR,economy,20261226T121706Z
 4,2026-12-26 18:09:48,14,2027-01-09,Saturday,Saturday,,,,,,1,0,IDR,LKO,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261226T121706Z
+4,2026-12-26 21:00:55,14,2027-01-09,Saturday,Saturday,,,,,,1,0,IDR,STV,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261226T151705Z

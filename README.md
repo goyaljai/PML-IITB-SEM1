@@ -5,7 +5,11 @@
 
 1005 IPL cricket broadcast images annotated with **8×8 grid team labels** and **player counts**, prepared for the Python for Machine Learning course, Semester 1, IIT Bombay.
 
-**Keywords:** IPL dataset, cricket player detection, IPL team classification, cricket image dataset, broadcast frame annotation, player count dataset, cricket computer vision, sports detection dataset, IITB machine learning, cricket jersey detection, multi-label cricket dataset, IPL 2024 dataset
+**Start here**
+
+[Dataset creation](Dataset_Creation.md) · [Edge features](Dataset_Features_Edge.ipynb) · [HOG features](Dataset_Features_HOG.ipynb) · [Final feature notebook](Dataset_Features_FINAL.ipynb)
+
+Each image has an 8 × 8 grid of team labels and a player count. Use the supplied split for comparable results. Review the dataset terms before reusing broadcast imagery.
 
 ## Dataset Details
 

@@ -17136,3 +17136,5 @@ Schema_Version,Scrape_Timestamp,Days_to_Departure,Departure_Date,Day_of_Week,Boo
 4,2026-12-28 03:10:19,7,2027-01-04,Monday,Monday,7:50 AM,2027-01-04T07:50:00,7,4:10 PM,2027-01-04T16:10:00,0,0,VTZ,COK,IndiGo,,Airbus A320neo,185,1,MAA,315,0,126,-2,5,fast-flights,Cheapest,12941,129000,INR,economy,20261227T211705Z
 4,2026-12-28 03:10:19,7,2027-01-04,Monday,Monday,12:50 PM,2027-01-04T12:50:00,12,7:20 PM,2027-01-04T19:20:00,0,0,VTZ,COK,IndiGo,,Airbus A321neo,180,1,HYD,210,0,131,2,5,fast-flights,Median,15448,129000,INR,economy,20261227T211705Z
 4,2026-12-28 03:12:20,60,2027-02-26,Friday,Monday,,,,,,0,0,VTZ,COK,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261227T211705Z
+4,2026-12-28 09:13:54,60,2027-02-26,Friday,Monday,,,,,,0,0,AMD,STV,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261228T031706Z
+4,2026-12-28 09:21:29,30,2027-01-27,Wednesday,Monday,,,,,,0,0,BLR,AMD,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261228T031706Z

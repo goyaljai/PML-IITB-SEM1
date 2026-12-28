@@ -17166,3 +17166,6 @@ Schema_Version,Scrape_Timestamp,Days_to_Departure,Departure_Date,Day_of_Week,Boo
 4,2026-12-28 15:09:53,30,2027-01-27,Wednesday,Monday,,,,,,0,0,BOM,BLR,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261228T091705Z
 4,2026-12-28 15:15:39,3,2026-12-31,Thursday,Monday,6:35 AM,2026-12-31T06:35:00,6,8:35 AM,2026-12-31T08:35:00,0,0,BOM,COK,Air India,,Airbus A320neo,120,0,,,0,102,6,5,fast-flights,Best,8238,96000,INR,economy,20261228T091705Z
 4,2026-12-28 15:15:39,3,2026-12-31,Thursday,Monday,6:35 AM,2026-12-31T06:35:00,6,8:35 AM,2026-12-31T08:35:00,0,0,BOM,COK,Air India,,Airbus A320neo,120,0,,,0,102,6,5,fast-flights,Cheapest,8238,96000,INR,economy,20261228T091705Z
+4,2026-12-28 20:58:37,1,2026-12-29,Tuesday,Monday,,,,,,0,0,BOM,STV,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261228T151705Z
+4,2026-12-28 21:01:27,30,2027-01-27,Wednesday,Monday,,,,,,0,0,BOM,STV,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261228T151705Z
+4,2026-12-28 21:03:26,3,2026-12-31,Thursday,Monday,,,,,,0,0,BOM,VTZ,,,,,,,,,,,0,fast-flights,NoFlights,,,INR,economy,20261228T151705Z

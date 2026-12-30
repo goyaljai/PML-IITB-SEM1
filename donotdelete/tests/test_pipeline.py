@@ -158,6 +158,34 @@ def test_scrape_timestamp_uses_display_timezone(fake_config):
     assert rows[0]["Booking_Day_Of_Week"] == "Friday"   # 2026-06-19 is a Friday
 
 
+@pytest.mark.parametrize('empty', [False, True])
+def test_search_crossing_india_midnight_keeps_request_date(fake_config, empty):
+    """A response after New Year must not move a Dec-31 query's target day."""
+    from dataclasses import replace
+    fake_config.display_timezone='Asia/Kolkata'
+    before=datetime(2026,12,31,18,29,59,tzinfo=timezone.utc)
+    after=datetime(2026,12,31,18,30,2,tzinfo=timezone.utc)
+    current=[before]
+    class Clock(datetime):
+        @classmethod
+        def now(cls,tz=None):return current[0] if tz is None else current[0].astimezone(tz)
+    def fetch(**kwargs):
+        assert kwargs['date_str']=='2027-01-01'
+        current[0]=after
+        if empty:raise FlightsNotFound('confirmed empty test response')
+        return [replace(_flight(price),departure_dt=datetime(2027,1,1,0,45),
+                        arrival_dt=datetime(2027,1,1,2,25)) for price in (6000,7000,8000)]
+    with mock.patch('scraper.pipeline.datetime',Clock),mock.patch('scraper.adapter.search_flights',side_effect=fetch):
+        summary,path=pipeline.run(fake_config,run_id='new-year-boundary',
+            routes_override=[('BOM','DEL')],days_out_override=[1],sleep_fn=lambda _:None)
+    with path.open() as stream:rows=list(csv.DictReader(stream))
+    assert len(rows)==(1 if empty else 3)
+    assert all(row['Scrape_Timestamp']=='2026-12-31 23:59:59' for row in rows)
+    assert all(row['Departure_Date']=='2027-01-01' for row in rows)
+    assert all(row['Days_to_Departure']=='1' for row in rows)
+    assert all(row['Day_of_Week']=='Friday' for row in rows)
+
+
 def test_passes_quality_gate_logic():
     s = pipeline.RunSummary(attempted=10, with_fares=7)
     assert pipeline.passes_quality_gate(s, 0.6) is True

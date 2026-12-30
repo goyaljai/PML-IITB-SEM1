@@ -79,6 +79,7 @@ def _make_row(
     cabin: str,
     currency: str,
     tz: tzinfo,
+    observed_at: datetime | None = None,
 ) -> dict[str, object]:
     """Construct a row dict matching ``schema.CSV_HEADERS`` exactly.
 
@@ -90,7 +91,7 @@ def _make_row(
     date/time columns are stamped in it so the dataset reads in a single,
     explicit frame of reference regardless of the host clock.
     """
-    now = datetime.now(timezone.utc).astimezone(tz)
+    now = (observed_at or datetime.now(timezone.utc)).astimezone(tz)
     target_date = now + timedelta(days=days_out)
     is_weekend = int(target_date.weekday() >= 5)
 
@@ -186,8 +187,10 @@ def _rows_for_search(
     cabin: str,
     currency: str,
     tz: tzinfo,
+    observed_at: datetime | None = None,
 ) -> list[dict[str, object]]:
     """Best/Cheapest/Median (Median only if ≠ Cheapest) for a single search."""
+    observed_at = observed_at or datetime.now(timezone.utc)
     priced = [f for f in flights if f.price is not None]
     num_results = len(priced)
     if not priced:
@@ -195,7 +198,7 @@ def _rows_for_search(
         return [_make_row(
             None, origin=origin, destination=destination, days_out=days_out,
             category="NoFlights", num_results=0,
-            run_id=run_id, cabin=cabin, currency=currency, tz=tz,
+            run_id=run_id, cabin=cabin, currency=currency, tz=tz, observed_at=observed_at,
         )]
 
     best = flights[0] if flights[0].price is not None else priced[0]
@@ -205,16 +208,16 @@ def _rows_for_search(
     rows = [
         _make_row(best, origin=origin, destination=destination, days_out=days_out,
                   category="Best", num_results=num_results,
-                  run_id=run_id, cabin=cabin, currency=currency, tz=tz),
+                  run_id=run_id, cabin=cabin, currency=currency, tz=tz, observed_at=observed_at),
         _make_row(cheapest, origin=origin, destination=destination, days_out=days_out,
                   category="Cheapest", num_results=num_results,
-                  run_id=run_id, cabin=cabin, currency=currency, tz=tz),
+                  run_id=run_id, cabin=cabin, currency=currency, tz=tz, observed_at=observed_at),
     ]
     if median is not None and median.price != cheapest.price:
         rows.append(_make_row(
             median, origin=origin, destination=destination, days_out=days_out,
             category="Median", num_results=num_results,
-            run_id=run_id, cabin=cabin, currency=currency, tz=tz,
+            run_id=run_id, cabin=cabin, currency=currency, tz=tz, observed_at=observed_at,
         ))
     return rows
 
@@ -296,7 +299,8 @@ def run(
                 break
 
             summary.attempted += 1
-            target_date = (datetime.now(timezone.utc).astimezone(tz) + timedelta(days=days)).strftime("%Y-%m-%d")
+            search_started_at = datetime.now(timezone.utc).astimezone(tz)
+            target_date = (search_started_at + timedelta(days=days)).strftime("%Y-%m-%d")
 
             try:
                 results = adapter.search_flights(
@@ -335,6 +339,7 @@ def run(
                 results,
                 origin=origin, destination=destination, days_out=days,
                 run_id=run_id, cabin=cfg.cabin, currency=cfg.currency, tz=tz,
+                observed_at=search_started_at,
             )
 
             # Track success kind from the FIRST row (Best, Cheapest, or NoFlights).

@@ -22,14 +22,16 @@ retained as explicit gaps, never represented by fabricated production rows.
 - [x] Decode Google's omitted zero hour correctly; preserve unknown external times.
 - [x] Capture query time once so dates/horizons stay consistent across midnight/New Year.
 - [x] Bright Data transport with route/date/connection and INR/economy/adult validation.
-- [x] All three accounts validated; atomic persistent quotas and account rotation.
+- [x] All four accounts validated; atomic persistent quotas and account rotation.
 - [x] Per-search original direct fallback, including quota exhaustion.
 - [x] Pin the tested dependency versions, including typing_extensions.
 - [x] Repair unsupported Git LFS `--quiet` flags in both cron wrappers.
 - [x] Deploy to the main checkout and publish to the original GitHub repository.
 - [x] Observe the actual December 30, 15:17 UTC cron through its automatic push.
 - [x] Validate available historical recovery and publish separate quality annotations.
-- [ ] Complete and review the user-requested full-schema synthetic training copy.
+- [x] Complete and review the separate full-schema synthetic training copy.
+- [x] Enable operator-authorized automatic monthly allowance rollover for four accounts.
+- [ ] Observe the next real four-account slice at18:17UTC through its data push.
 - [ ] Resolve remaining Google/provider fare availability; complete coverage is not established.
 
 ## What failed and what was fixed
@@ -104,56 +106,71 @@ been known at the original forecast time.
 
 ## Synthetic training copy requested by the user
 
-The user authorized generating missing values for this limited gap and requested
-all original columns. A parallel offline task is preparing a separate training
-copy, using pre-gap historical itinerary templates and provider price anchors
-where identities are supported. It will include explicit synthetic source/run
-identifiers and a row-level provenance sidecar. Estimated itinerary details,
-ranking, result counts and observation times are not recovered observations.
+Completed an offline, separately labelled33-column training artifact at
+`donotdelete/training/synthetic-gap-2026-12/`. It contains15,258 syntheticrows
+for 5,086 missingsearches over complete UTC run days December16–29. A combined
+copy preserves all 198,975 originalJune–December rows and adds those generated
+rows, for 214,233 rows total. No production collector CSV was rewritten.
 
-Keep generated rows out of the production collector CSVs. Preserve every real
-row and retain missingness/uncertainty flags. Validate the estimation method on
-held-out real observations; never evaluate a forecasting model on fabricated
-labels as if they were ground truth. Review the artifact before integration
-with downstream models. No extra API searches are required for offline synthesis.
+Every generated row carries `Data_Source=synthetic-bootstrap`, a synthetic run
+ID and a SYN flight number. A row-level sidecar records templates, exact or
+inferred dates, fare methods, clipping, first-layover inference and uncertainty.
+910 queries use retrospective provider daily fare proxies;4,176 use prior-only
+fare estimates.2,856 requested dates are supported by exact logs;2,230 are
+explicitly inferred. Aircraft, flight times, emissions, result counts and
+category rankings remain fictional proxies. Original202 NoFlights rows remain
+unchanged with separate uncertainty flags.
 
-## Three-account capacity and monthly operations
+Self-review corrected first-versus-total layover semantics for multi-stop
+itineraries, shared result counts, and 12 Median proxies above the existing
+INR 200,000 cap. Generated quotes are now withinINR1,000–200,000; clipping is
+retained in provenance. Inapplicable nonstop layover fields remain blank.
+The offline generator is portable, reproducible and makes no API calls.
 
-The user selected **three accounts for now**. Each dashboard allowance was
-confirmed at 5,000. Local caps are 4,900 per account, total 14,700, reserving
-100 credits per account. Every uncertain request is counted before sending;
-quotas persist across processes, crashes and key changes. Do not delete the
-ledger or restore stale quota counts. The accounts must be dedicated or other
-usage must be included in balance confirmations.
+A chronological original-only holdout had649 observations: fare MAE INR 3,374.71,
+MAPE24.54%, nominal80%interval empirical coverage79.51%. These metrics do not
+validate fictional flight details or prove that daily provider prices equal
+original Cheapest quotes. Keep synthetic rows out of test ground truth and
+regenerate with the correct training cutoff for historical evaluation folds.
 
-A 31-day minimum is 13,020 route/date searches plus 248 canaries: **13,268**
-before retries, leaving **1,432** local retry credits. This observed slice used
-89 requests against a 49-request minimum. One sparse-route slice is not a
-month-wide forecast, but it does not establish that three accounts cover future
-retries. A fourth is recommended as additional capacity if supplied; it does
-not repair unavailable fares. Monitor a complete rotation before projecting
-monthly consumption. The local caps prevent accidental use beyond the verified
-free budget; exhaustion immediately permits the original direct fallback.
+## Four-account capacity and automatic monthly operation
 
-The user chose manual monthly balance confirmation because all current keys
-return 403 on the balance endpoint. Bright Data's documented free allowance is
-recurring, but future availability, pricing, eligibility and key expiry cannot
-be guaranteed for 1.5–2 years. Key expiry dates remain unverified. Confirm actual
-dashboard balances after renewal using
-`scripts/confirm_brightdata_month.py --month YYYY-MM --remaining ...`.
-Unverified new months disable Bright Data until confirmation; direct fallback
-remains eligible. January is not pre-authorized from an assumed future balance.
-See `donotdelete/docs/BRIGHTDATA_OPERATIONS.md` for the exact procedure.
+All four accounts were confirmed at 5,000 credits. Account4 passed one live
+production-adapter request:57 fares, cheapestINR6,093, with no CSV write.
+The user explicitly authorized assuming5,000 renewedcredits per account each
+month and requested unattended operation under stable provider conditions.
 
-The separate `goyaljai/flight-data` context collector still uses its existing
-SerpAPI weather snapshots: 15 cities twice daily, at least 30 searches/day.
-It was not changed by this flight repair. No flight-backfill process remains
-scheduled or running.
+The configured private policy is `operator_assumed_monthly_free`, with a5,000
+monthly credit assumption and a4,900 localcap per account. Combined local budget
+is19,600 against20,000 assumedrenewedcredits. New UTC months get new counters;
+existing month counts, initial consumption and key-rotation usage are preserved.
+No monthly manual confirmation is required in this authorized mode. Manual
+renewal remains the default for unconfigured accounts and can be selected again
+with the operator helper. All keys return403 for live balance reads, so these
+future renewals are assumed, not independently measured.
+
+The 31-daybaseline is13,020 mainqueries plus248 canaries:13,268 requests before
+retries, leaving6,332 localretrycredits. The observed sparse-route slice used89
+requests against49 minimum, so monitor a complete rotation before projecting
+monthly usage. Caps remain effective, and exhaustion immediately permits the
+original direct fallback. No counter reset or paid-plan change was made.
+
+Under the user's assumptions of recurring credits, stable service and valid
+keys, routine scheduling, rotation, month rollover, retries/fallback, validation,
+append and GitHub publication are automatic for 1–2 years without a fixed year
+limit. This is not a guarantee of complete fare coverage: source failures remain
+explicit gaps. Final runtime regression suite:158 tests passed; dependency and
+shell checks passed. See `donotdelete/docs/BRIGHTDATA_OPERATIONS.md` for the
+procedure and optional manual balance/policy adjustment.
+
+The separate `goyaljai/flight-data` context collector retains its existing
+SerpAPI weather snapshots:15 cities twice daily, at least30 searches/day.
+Flight runtime uses no SerpAPI. All bounded fare-recovery API jobs have ended.
 
 ## Deployment, rollback and next checks
 
-Production code is in the original repository and cron paths. Debug code is not
-scheduled. Original eight UTC times remain 00:17, 03:17, 06:17, 09:17, 12:17,
+Production code is in the original repository and cron paths. The unused debug checkout is archived in the post-cron backup; no debug code is
+scheduled. The legacy-named private quota directory remains active production state. Original eight UTC times remain 00:17, 03:17, 06:17, 09:17, 12:17,
 15:17, 18:17 and 21:17. The next scheduled slice is 18:17 UTC today.
 
 Latest follow-up backup: `/root/pml-flight-deploy-backups/20261230T155452Z-post-cron`. It includes Git bundle, exact

@@ -1,0 +1,174 @@
+{
+  "created_at_utc": "2026-12-30T16:09:34.095633+00:00",
+  "seed": "synthetic-bootstrap-20261230-v1",
+  "inputs": {
+    "/opt/PML-IITB-SEM1/donotdelete/data/flights_2026_06.csv": {
+      "bytes": 2936345,
+      "sha256": "edaedbfd1613ccc37c680259819430148b09002f0f1a4db04fdb200f97e509ae"
+    },
+    "/opt/PML-IITB-SEM1/donotdelete/data/flights_2026_07.csv": {
+      "bytes": 7809602,
+      "sha256": "046105d0d35d02f966e5495fb40fde9f2179ebb8963f82d91624e6352d57ae5e"
+    },
+    "/opt/PML-IITB-SEM1/donotdelete/data/flights_2026_08.csv": {
+      "bytes": 7741830,
+      "sha256": "7edff5827951b6e8e99a0da1ca5bb8559dbfa15703334b96c8a22654f5aa6fe8"
+    },
+    "/opt/PML-IITB-SEM1/donotdelete/data/flights_2026_09.csv": {
+      "bytes": 7502156,
+      "sha256": "ee5813ab63f03659bc92e7ffa5ec9167724205e20193c2e594f2c5ae94b79a7c"
+    },
+    "/opt/PML-IITB-SEM1/donotdelete/data/flights_2026_10.csv": {
+      "bytes": 7703825,
+      "sha256": "1896e7063681910aed52fc2f3db7b84745d6dec996b9889abf71c1c4285a7d9c"
+    },
+    "/opt/PML-IITB-SEM1/donotdelete/data/flights_2026_11.csv": {
+      "bytes": 7069091,
+      "sha256": "586b01fb0f7fe07d8137cafcae6812208d1eb37b1bfae7b87cb5f77c1b80cce3"
+    },
+    "/opt/PML-IITB-SEM1/donotdelete/data/flights_2026_12.csv": {
+      "bytes": 3848993,
+      "sha256": "b51df503e2fbeb52363a6192d36b01fc0d317cde0017b3533c3f24cbd0b57bac"
+    },
+    "/opt/PML-IITB-SEM1/donotdelete/recovery/2026_12/missing-searches.json": {
+      "bytes": 551834,
+      "sha256": "9f1a34fce408742ee9594d574c5456f5158c8b856dfcb0d55d640c30d924066b"
+    },
+    "/opt/PML-IITB-SEM1/donotdelete/recovery/2026_12/original_failed_query_dates.json": {
+      "bytes": 455534,
+      "sha256": "1e7a12517ccf74733137c830b36eb25221ebdde5e22484302e0e756d04f1567a"
+    },
+    "/opt/PML-IITB-SEM1/donotdelete/recovery/2026_12/daily_prices_for_logged_failed_queries.csv": {
+      "bytes": 183926,
+      "sha256": "a614e51d53bbad7fad91f03ae1f65567279cb08079bb45f7fec499f8a1f89ddb"
+    }
+  },
+  "outputs": {
+    "SYNTHETIC_ONLY_gap_bootstrap_33_columns.csv": {
+      "bytes": 4152236,
+      "sha256": "ab11665233a7d508f04ea416ab4de81e0119f787c320ea1e3861cec3ed0b10e6"
+    },
+    "SYNTHETIC_ONLY_gap_row_provenance.csv": {
+      "bytes": 12039158,
+      "sha256": "604ce7201f014f4c5d2ad881e4d137de588a63ea61443b8141e8b2095bbde71b"
+    },
+    "COMBINED_REAL_AND_SYNTHETIC_training_copy.csv": {
+      "bytes": 48561799,
+      "sha256": "291e7acd676ed53f7c19b6cf337ddc29a186fbb42ef680f64806228b369d671d"
+    },
+    "synthetic_fare_chronological_holdout.csv": {
+      "bytes": 75377,
+      "sha256": "b75333e4bc69bea7a3c8b068297527cfc6f430730f214f62eeb9a840e047b136"
+    },
+    "UNVERIFIED_ORIGINAL_NoFlights_gap_flags.csv": {
+      "bytes": 35751,
+      "sha256": "af3f8029e7a48698750dd446f164346188c71d0d95dc4d6c4f83b39d00a5cc9f"
+    }
+  },
+  "real_original_rows": 198975,
+  "synthetic_rows": 15258,
+  "synthetic_queries": 5086,
+  "categories_per_synthetic_query": [
+    "Best",
+    "Cheapest",
+    "Median"
+  ],
+  "category_semantics": "Three fictional category proxies per missing query; no actual provider ranking or count was recovered.",
+  "noflights_preserved_and_flagged": 202,
+  "date_method_counts_queries": {
+    "exact_logged_requested_departure": 2856,
+    "inferred_same_run_day_majority": 2226,
+    "inferred_same_run_route_majority": 4
+  },
+  "fare_method_counts_queries": {
+    "route_horizon_21d_median_min3": 3516,
+    "retrospective_provider_daily_proxy": 910,
+    "route_horizon_180d_median": 146,
+    "origin_horizon_21d_median": 307,
+    "route_horizon_21d_median_sparse": 207
+  },
+  "template_method_counts_queries": {
+    "route_horizon_departure_weekday": 4697,
+    "route_horizon": 146,
+    "route": 170,
+    "origin_only": 73
+  },
+  "first_layover_method_counts_rows": {
+    "inapplicable_nonstop": 4903,
+    "single_connection_from_elapsed_minus_leg_sum": 9719,
+    "template_first_connection_bounded_by_total_connection": 559,
+    "synthetic_equal_share_of_total_connection_unknown_first_layover": 77
+  },
+  "price_band_clipped_rows": 12,
+  "full_schema_columns": [
+    "Schema_Version",
+    "Scrape_Timestamp",
+    "Days_to_Departure",
+    "Departure_Date",
+    "Day_of_Week",
+    "Booking_Day_Of_Week",
+    "Departure_Time",
+    "Departure_ISO",
+    "Departure_Hour",
+    "Arrival_Time",
+    "Arrival_ISO",
+    "Is_Weekend_Departure",
+    "Is_Overnight",
+    "Source_City",
+    "Destination_City",
+    "Airline",
+    "Flight_Number",
+    "Aircraft",
+    "Total_Duration_Mins",
+    "Number_of_Stops",
+    "Layover_City",
+    "Layover_Duration_Mins",
+    "Self_Transfer",
+    "CO2_Emissions_Kg",
+    "CO2_Delta_Pct",
+    "Num_Results",
+    "Data_Source",
+    "Flight_Category",
+    "Price_INR",
+    "Carbon_Typical_g",
+    "Currency",
+    "Cabin_Class",
+    "Run_Id"
+  ],
+  "production_files_modified": false,
+  "network_calls": 0,
+  "validation": {
+    "calibration_booking_dates": [
+      "2026-12-08",
+      "2026-12-15"
+    ],
+    "holdout_booking_dates": [
+      "2026-12-16",
+      "2026-12-29"
+    ],
+    "calibration_n": 2729,
+    "holdout_n": 649,
+    "mae_inr": 3374.7072419106316,
+    "mape": 0.2453806316736699,
+    "nominal_interval": 0.8,
+    "empirical_interval_coverage": 0.7950693374422187,
+    "calibration_absolute_log_error_quantile": 0.3155011526572003,
+    "warning": "Surviving-observation holdout only; synthetic itinerary/category/date quality is not validated."
+  },
+  "limitations": [
+    "All generated rows are fictional bootstrap examples, including airline, times, aircraft, emissions, results, and category labels.",
+    "Data_Source and Run_Id identify every synthetic row; provenance sidecar is required when sharing the copy.",
+    "The combined CSV retains all June-December original rows, including original blanks and unverified NoFlights. Only generated rows are filled.",
+    "Nonstop layover city and duration remain empty because they are inapplicable.",
+    "Layover_Duration_Mins is the FIRST connection only; all-stop connection minutes are separately recorded in provenance. Unknown multi-stop first connections use a flagged equal-share fiction.",
+    "Generated fares are clipped to the schema1000\u2013200000INR band; unclipped values and clipping flags remain in provenance.",
+    "Timestamps at noon are fictional date carriers, not reconstructions of actual collection time; UTC run date is stored only in sidecar.",
+    "Provider anchors are retrospective daily fare proxies, not original cheapest itinerary quotes and not contemporaneous forecast features.",
+    "Exact failed-query dates cover2856targets; remaining2230date identities are inferred with recorded empirical agreement, not calibrated probabilities.",
+    "All templates are June-November; sparse routes can transfer origin-only or global itinerary templates and are unsuitable for real route-duration inference.",
+    "Best and Median prices use historical category ratios above the cheapest anchor; provider ranking, real availability and Num_Results are invented.",
+    "Synthetic rows are unsuitable as validation/test ground truth. Evaluate forecasts only on original observations with time splits.",
+    "Fare holdout does not validate provider target interchangeability, flight-level fields, generated category distributions, or inferred dates.",
+    "Canonical data, cron, production code, secrets, and API endpoints are untouched by this script."
+  ]
+}

@@ -1,7 +1,8 @@
 """Opt-in Google Flights HTML transport with durable, conservative quotas.
 
 Credentials and quota state must live outside Git. Each account's allowance
-must be verified for the current UTC month. No implicit new-month allowance.
+must be verified for the current UTC month, or explicitly authorized by the
+operator as a recurring monthly allowance. No implicit renewal by default.
 """
 from __future__ import annotations
 
@@ -80,6 +81,13 @@ def read_accounts(path: Path) -> list[dict]:
             initial = account.get('initial_requests', 0)
             if type(limit) is not int or type(initial) is not int or not 0 <= initial <= limit <= 4900:
                 raise ValueError
+            policy = account.get('renewal_policy', 'manual')
+            if policy not in ('manual', 'operator_assumed_monthly_free'):
+                raise ValueError
+            if policy == 'operator_assumed_monthly_free':
+                if type(account.get('monthly_credit_assumption')) is not int or account['monthly_credit_assumption'] != 5000:
+                    raise ValueError
+                datetime.strptime(account['verified_month'], '%Y-%m')
         return configured
     except AdapterError:
         raise
@@ -94,7 +102,13 @@ def reserve_account(accounts: list[dict], database: Path, *, month: str | None =
     selection uses last reservation sequence. Credentials are not stored in DB.
     """
     month = month or datetime.now(timezone.utc).strftime('%Y-%m')
-    eligible = [a for a in accounts if a.get('verified_month') == month]
+    eligible = [a for a in accounts if a.get('verified_month') == month or (
+        a.get('renewal_policy') == 'operator_assumed_monthly_free'
+        and a.get('monthly_credit_assumption') == 5000
+        and isinstance(a.get('verified_month'), str)
+        and re.fullmatch(r'\d{4}-(?:0[1-9]|1[0-2])', a['verified_month'])
+        and a['verified_month'] < month
+    )]
     if not eligible:
         raise QuotaUnavailable('No Bright Data allowance verified for the current month')
     database.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -112,8 +126,12 @@ def reserve_account(accounts: list[dict], database: Path, *, month: str | None =
             conn.execute('BEGIN IMMEDIATE')
             conn.execute('CREATE TABLE IF NOT EXISTS usage (month TEXT, account TEXT, used INTEGER NOT NULL, last_seq INTEGER NOT NULL, PRIMARY KEY(month, account))')
             for account in eligible:
+                # Carry confirmed initial consumption only into its own month.
+                # Explicit recurring authorization starts a new month's count
+                # at zero; reopening or changing keys never resets that count.
+                initial = account.get('initial_requests', 0) if account.get('verified_month') == month else 0
                 conn.execute('INSERT OR IGNORE INTO usage VALUES (?, ?, ?, 0)',
-                             (month, account['name'], account.get('initial_requests', 0)))
+                             (month, account['name'], initial))
             choices = []
             for account in eligible:
                 used, sequence = conn.execute('SELECT used,last_seq FROM usage WHERE month=? AND account=?',

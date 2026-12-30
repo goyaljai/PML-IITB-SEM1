@@ -23,6 +23,8 @@ def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument('--month', required=True)
     args.add_argument('--remaining', action='append', required=True, metavar='ACCOUNT=CREDITS')
+    args.add_argument('--renewal-policy', choices=('manual', 'operator_assumed_monthly_free'),
+                      help='Explicitly select manual confirmation or the operator-assumed recurring 5,000-credit allowance')
     args.add_argument('--credentials', type=Path, default=Path('/root/.config/pml-flight-debug/brightdata.json'))
     args.add_argument('--database', type=Path, default=Path('/root/.config/pml-flight-debug/brightdata-usage.sqlite'))
     opt = args.parse_args()
@@ -57,6 +59,10 @@ def main():
                            quota_evidence='Operator-confirmed dashboard balance at '+datetime.now(timezone.utc).isoformat())
             # A remaining balance under the 100-credit reserve disables use.
             account['initial_requests'] = min(4900, account['initial_requests'])
+            if opt.renewal_policy:
+                account['renewal_policy'] = opt.renewal_policy
+                if opt.renewal_policy == 'operator_assumed_monthly_free':
+                    account['monthly_credit_assumption'] = 5000
     fd, temp = tempfile.mkstemp(dir=opt.credentials.parent, prefix='.quota-confirmation-')
     try:
         os.fchmod(fd,0o600)

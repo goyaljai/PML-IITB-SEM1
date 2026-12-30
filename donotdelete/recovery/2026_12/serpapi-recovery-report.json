@@ -487,5 +487,12 @@
     }
   ],
   "missing_searches": 4897,
-  "limits": "Original observation times, itinerary ranking, result counts and missing itinerary attributes are not reconstructed"
+  "limits": "Original observation times, itinerary ranking, result counts and missing itinerary attributes are not reconstructed",
+  "initial_job_scope": "Query selection from December 17\u201329 gaps; initial export counted December 17\u201330 history",
+  "final_published_history_points_including_control": 720,
+  "final_published_history_window": [
+    "2026-12-16",
+    "2026-12-30"
+  ],
+  "current_full_day_missing_queries": 5086
 }

@@ -23,7 +23,7 @@ run days December 16–29. December 30 was partial at audit time and is excluded
 from that count. The missing-query manifest preserves these gaps. They remain
 gaps in the original collector series despite the partial provider histories.
 
-Logs contained 386 priced search entries during the audited period. Every
+Logs contained 592 priced search entries during the audited period. Every
 logged Best/Cheapest price was already represented in the saved CSV snapshot;
 no additional original observations were recovered from logs. The user confirmed
 there were no other saved responses or backups. SerpAPI archive listing returned

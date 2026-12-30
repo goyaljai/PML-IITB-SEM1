@@ -88,3 +88,13 @@ The previously authorized SerpAPI control response contains 61 Google price-hist
 - [ ] Live isolated pipeline validation.
 - [ ] Historical recovery source and manifest.
 - [ ] Concrete rollout review, deployment and publication verification.
+
+## Updated user decision — free managed-fetch trial
+
+- User requires free-only operation and confirms Bright Data permits this project to combine three separate accounts’ monthly free allowances. Accept this confirmation; do not create or purchase accounts without the user’s action.
+- Bright Data SERP API is a proposed Google-HTML fetch integration. SerpAPI remains backfill-only. No Bright Data credentials or API calls are available yet.
+- Created an empty root-only credential template at /root/.config/pml-flight-debug/brightdata.json (directory 0700, file 0600), outside all repositories. The user will fill API keys and zone names; never print credentials.
+- First validate one account with one Google Flights request, then verify all three and a bounded representative sample. The provider must return genuine query-matching fare payloads before considering rollout.
+- Free credit pool is shared across products. 31-day baseline: 13,020 main queries + at least 248 canary requests = 13,268; three 5,000-credit pools leave 1,732 before additional usage. Do not assume unlimited retries.
+- Before scheduled use, implement durable accounting, actual provider-quota checks, a conservative hard cutoff, key rotation and explicit quota-exhaustion reporting. Do not rely on the provider automatically stopping at the free limit: its billing documentation says excess usage can produce charges or a negative balance.
+- User asked to isolate VPS-IP restrictions first. Permanent IP-ban status cannot be established externally. A same-laptop direct versus SSH-through-VPS comparison was proposed but has not been run. The user subsequently authorized preparing the three-account access path; no production transport change is authorized by credential preparation alone.

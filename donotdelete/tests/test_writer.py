@@ -38,6 +38,20 @@ def test_monthly_path_format(tmp_path):
     assert p == tmp_path / "flights_2026_03.csv"
 
 
+def test_year_rollover_keeps_december_and_creates_january(tmp_path):
+    december = writer.monthly_path(tmp_path, when=datetime(2026, 12, 31, 23, 59, tzinfo=timezone.utc))
+    january = writer.monthly_path(tmp_path, when=datetime(2027, 1, 1, tzinfo=timezone.utc))
+    writer.append_rows(december, [_good_row()])
+    existing = december.read_bytes()
+    writer.append_rows(january, [_good_row(Run_Id="20270101T000000Z")])
+    assert january.name == "flights_2027_01.csv"
+    assert december.read_bytes() == existing
+    with january.open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 1
+    assert rows[0]["Run_Id"] == "20270101T000000Z"
+
+
 def test_ensure_file_creates_header(tmp_path):
     p = tmp_path / "data" / "flights_2026_06.csv"
     writer.ensure_file(p)

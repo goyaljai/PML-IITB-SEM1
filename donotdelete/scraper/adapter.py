@@ -71,6 +71,10 @@ class APITimeout(AdapterError):
     """The underlying API call exceeded the configured per-call timeout."""
 
 
+class InvalidFlightResponse(AdapterError):
+    """Google returned an error or an unreadable payload, not an empty search."""
+
+
 class FlightsNotFound(AdapterError):
     """Search returned cleanly but with zero flights — a valid 'no fares' signal,
     not an outage. Raised so the pipeline can treat it differently from errors."""
@@ -297,7 +301,6 @@ def _install_parser_patch() -> None:
         return
     try:
         from fast_flights import parser as _ffparser
-        from fast_flights.exceptions import FlightsNotFound as _FfNotFound
         from fast_flights.model import (
             Airline, Airport, Alliance, CarbonEmission, Flights, JsMetadata,
             SimpleDatetime, SingleFlight,
@@ -316,10 +319,35 @@ def _install_parser_patch() -> None:
     import json as _json
 
     def _resilient_parse_js(js: str):
-        data = js.split("data:", 1)[1].rsplit(",", 1)[0]
-        if data.endswith("errorHasStatus: true"):
-            raise _FfNotFound("no flights found; received error")
-        payload = _json.loads(data)
+        # A successful HTTP response can be a generic page or service error.
+        # Neither is evidence that this route has no flights.
+        import re
+        if re.search(r"\berrorHasStatus\s*:\s*true\b", js):
+            raise InvalidFlightResponse("Google Flights returned a service error")
+        try:
+            data = js.split("data:", 1)[1].rsplit(",", 1)[0]
+            payload = _json.loads(data)
+        except (IndexError, ValueError, TypeError) as exc:
+            raise InvalidFlightResponse("Google Flights payload is missing or invalid JSON") from exc
+        if not isinstance(payload, list) or len(payload) < 4:
+            raise InvalidFlightResponse("Google Flights response has no recognized flight-list structure")
+        # Live browser response (2026-12-30): [2] holds Top flights, [3]
+        # holds Other flights. Ignoring [2] loses fares and makes the first
+        # 'Other' itinerary incorrectly become the collector's Best row.
+        # Keep Google's top-group ordering; do not sort by price here.
+        entries = []
+        recognized_group = False
+        for index in (2, 3):
+            group = payload[index]
+            if group is None:
+                continue
+            if (not isinstance(group, list) or not group
+                    or (group[0] is not None and not isinstance(group[0], list))):
+                raise InvalidFlightResponse("Google Flights returned an invalid flight group")
+            recognized_group = True
+            entries.extend(group[0] or [])
+        if not recognized_group:
+            raise InvalidFlightResponse("Google Flights response has no recognized flight-list structure")
 
         alliances, airlines_meta = [], []
         try:
@@ -333,12 +361,8 @@ def _install_parser_patch() -> None:
         meta = JsMetadata(alliances=alliances, airlines=airlines_meta)
 
         flights = _ffparser.ResultList()
-        if payload[3][0] is None:
-            flights.metadata = meta
-            return flights
-
         kept = skipped = 0
-        for k in payload[3][0]:
+        for k in entries:
             try:
                 flight = k[0]
                 price = k[1][0][1]          # the line that crashes upstream
@@ -368,6 +392,10 @@ def _install_parser_patch() -> None:
         if skipped:
             log.info("parser patch: kept %d flights, skipped %d malformed entry(ies)",
                      kept, skipped)
+        if skipped and not kept:
+            raise InvalidFlightResponse(
+                f"Google Flights returned {skipped} flight entries but none could be parsed"
+            )
         flights.metadata = meta
         return flights
 

@@ -1,0 +1,90 @@
+# PML automated flight collector: repair and data recovery plan
+
+## Objective and scope
+
+Restore reliable fare collection for the next year, preserve existing observations and schema, and recover missing observations only when their original collection time and source can be established.
+
+Production checkout: `/opt/PML-IITB-SEM1`. Debug checkout: `/root/PML-IITB-SEM1-debug`, branch `debug/fast-flights-parser`. Context collector: `/opt/jai-dontdelete-git` (`goyaljai/flight-data`). No upstream fast-flights publication.
+
+## Evidence so far
+
+- The sustained deterioration starts in the 2026-12-16 15:17 UTC slice. The preceding 12:17 slice had 38 fare searches and 2 errors out of 48; the 15:17 slice had 1 fare search and 45 errors.
+- fast-flights 3.1.0 and the existing per-flight parser patch were active before and after the deterioration. No tracked scraper change was found at the onset.
+- Dec 21–29: 72 scheduled slices, 28 canary aborts, 43 completed scrapes, one incomplete log. The CSV records 419 of 3,780 planned route/horizon searches. Completed scrapes had 1,795 errors out of 2,208 attempts.
+- A captured HTTP 200 page contains a `ds:1` payload of length 2. Its origin and destination are empty. The current parser expects `payload[3][0]` and raises IndexError.
+- A normal browser form search for BOM → DEL on 2027-01-06 returned 57 results. The existing parser omitted the 3 Top flights in payload[2]; the debug patch now preserves Top-before-Other ordering and parses all 57. Direct navigation to its generated URL returned the generic page. Request-field changes tested so far did not restore the HTTP response. The initiating cause of the December change remains unproven.
+- The context repository supplies weather/calendar/holiday/event/fuel fields, not fare observations.
+
+## Compatibility requirements
+
+- Preserve CSV column order and meaning, schema version, INR/economy/adult settings, route universe, 3-day date-based rotation, eight slices, pacing, lock behavior, append semantics, and existing valid records.
+- Preserve the existing malformed-individual-flight recovery and supported fast-flights model behavior.
+- Unexpected pages and malformed payloads must be errors, never invented fares or automatically treated as evidence of no flights.
+- Every accepted result must correspond to the requested origin, destination, departure date, cabin, passenger count and currency.
+- Use explicit limits for requests, retries and browser lifetime. A test must not invoke production cron wrappers, production writers, production locks, or production credential-backed pushes.
+
+## Work sequence
+
+1. **Confirm the failing layer.** Capture limited anonymous HTTP/browser samples, inspect the actual request/response flow, and compare returned route/date. Keep raw samples outside Git. Determine whether an HTTP request patch is sufficient or a browser-mediated fetch is required.
+2. **Implement the smallest demonstrated local compatibility patch.** Keep changes in the debug checkout. Avoid speculative payload offsets. Report page/payload failures with enough diagnostics to distinguish them from empty searches. Retain safe behavior when an upstream library changes.
+3. **Verify offline behavior.** Cover valid and malformed responses, missing script, short payload, partial valid flights, complete parser failure, route/date mismatch, real empty searches, retries and timeouts. Run existing collector tests, including writer, validator, routes, canary and CLI. Test year rollover explicitly.
+4. **Verify live behavior in isolation.** Use a bounded representative route/horizon sample, including January dates. Compare requested and returned routes/dates and validate all output rows. Use a separate temporary output directory. Record results, failure rate and dependency versions. Test a complete isolated collector invocation, not only a parser function.
+5. **Recover evidence and design backfill.** Audit retained logs, local/Git history, context collector runtime data and available SerpAPI archives. The user permits SerpAPI only for backfill investigation/recovery, never ongoing collection or a production fallback. No additional current-fare SerpAPI probes are planned. Verify that any archive contains fare observations from the missing collection dates. Current fares cannot be relabeled as past observations. Build a reviewed recovery manifest before appending anything; include source, original observed time, row identity and duplicate checks. Keep unrecoverable gaps explicit.
+6. **Review and prepare rollout.** Self-review the diff and test evidence; compare protected behaviors against baseline. Prepare backup locations, exact deployment commit, dependencies, rollback command and a dry-run commit/push check against a local temporary remote. Reconcile the earlier no-push instruction with the requested GitHub validation before any external publication.
+7. **Deploy only after the debug fix is demonstrated and the concrete rollout is agreed.** Apply the reviewed change without overwriting runtime state or data. Observe a real scheduled slice, validate new CSV rows, and confirm the local commit and intended GitHub repository agree. Check subsequent slices and midnight/month rollover behavior. Do not alter upstream fast-flights.
+8. **Backfill after collection is stable.** Apply only the reviewed, provenance-preserving recovery manifest; validate counts, uniqueness, schema and capture times, and verify publication. Produce a separate coverage report for gaps that cannot be recovered.
+
+## Acceptance criteria
+
+- Existing meaningful regression tests pass; new tests demonstrate the observed failure and the intended repair.
+- Live debug results contain plausible real fares for the requested searches and all rows pass validation. A successful exit alone is insufficient: coverage and parse failures must be visible.
+- Production config, cron, schema and historical data remain unchanged throughout debug work.
+- The chosen repair has bounded resource use and a documented rollback.
+- Backfilled rows have a recoverable historical observation source. A historical weather backfill or a present-day fare is not historical fare evidence.
+
+## Self-review / open risks
+
+- HTTP 200 and the presence of the word `captcha` in bundled JavaScript do not establish either success or a bot challenge.
+- The current `commit_below_gate` behavior can label a low-coverage run successful. Preserve data retention, but make degraded coverage explicit in the final monitoring design.
+- Calendar-based rotation does not replay missed slices. A repair cannot itself restore missed past snapshots.
+- Existing documentation includes stale references to counter-based rotation and LFS tracking. Actual installed code and Git attributes take precedence during this repair.
+- Browser form success is evidence that live fares exist, not yet evidence that the automated repair is reliable.
+- SerpAPI historical search archives and SerpAPI current search are different capabilities. Confirm availability before promising a backfill.
+- No guarantee of zero regressions can be made; scoped changes, targeted tests, observed production results and rollback provide the verification basis.
+
+## Debug checkpoint — 2026-12-30
+
+- SerpAPI is explicitly limited to backfill by the user. No credentials are stored in this repository.
+- A debug-only parser guard now distinguishes generic/short/invalid payloads, service errors and wholly malformed flight lists from valid empty searches. This is a data-integrity repair, not yet restoration of live fetching.
+- Baseline collector suite: 99 tests passed. Current debug suite: 124 tests passed, including malformed response classification, Top/Other ordering, pipeline exclusion of failed responses, January file rollover and route rotation across New Year.
+- The direct browser-generated search URL also returned a generic page when fetched with explicit region US. No request-format repair has yet been demonstrated. A fresh anonymous browser later reached an explicit /sorry/ bot-check; Jan 7 and Jan 13 browser searches returned service errors. These are not evidence of no fares.
+- User-reported laptop comparison, same fast-flights 3.1.0 and primp 1.3.1: HTTP 200, correct BOM–DEL title, 31-element payload, 54 Other flights. This strongly suggests VPS-specific access behavior, not a universal payload schema change. VPS Python is 3.12.3; laptop is 3.12.12/macOS. Client OS/build and network remain uncontrolled.
+- The user found undeclared typing_extensions in the clean-environment probe. The probe now explicitly installs 4.16.0, matching the VPS.
+- The VPS has an existing IPv6 address and default route. A bounded curl IPv6 request with a full Chrome User-Agent still returned a generic two-element payload. No network configuration was changed. An isolated curl_cffi 0.18.0 client also returned the same generic payload. VPS NTP reports synchronized.
+- Offline replay of the real 57-fare response through adapter → pipeline → validator → writer produced 3 valid rows, zero drops/errors, in /tmp/pml-offline-replay-eidi32bz only. This is NOT a new observation or backfill and does NOT satisfy the live reliability acceptance criterion.
+
+## Backfill lead (offline inspection only)
+
+The previously authorized SerpAPI control response contains 61 Google price-history points (2026-10-31 through 2026-12-30 in India time) for BOM–DEL departing January 6. This may support a separate historical minimum-price series. It does not recreate the collector’s Best/Cheapest/Median itineraries, result counts, or exact observed times. Verify the provider’s meaning and coverage before any recovery mapping. No additional SerpAPI query was made, and no historical rows were written.
+
+## Self-review of current debug changes
+
+- Only the debug checkout was edited; production Git status is clean. No production cron/config/dependency installations or network settings were changed. The alternate HTTP-client experiment used a separate /root/pml-debug-client-venv. Nothing was pushed.
+- Service errors and wholly malformed responses now fail closed. Genuine historical NoFlights observations cannot be reclassified without their original responses.
+- Including Top flights intentionally changes Num_Results and the Best/Median selection compared with the incomplete old parser. This corrects a demonstrated omission; any eventual rollout must document the change for model training.
+- Existing per-entry recovery, normalization, schema, retries and timeout behavior remain as before. Metadata failures remain nonfatal.
+- The source-shape guard still gates the runtime patch. Cron automatic dependency upgrades remain an unresolved rollout risk; do not claim a year of unattended reliability from current tests.
+- A normal graphical Chromium search on the VPS also reached the service-error response for January 7 after the UI probe was corrected. Browser success on one route/date is insufficient. Fresh-session bot-check and other-date errors prevent promotion.
+- Awaiting reliable retrieval evidence before any production deployment or new data publication.
+
+## Status
+
+- [x] Isolated branch and response probe created (local commit 2ad396a).
+- [x] Production flow and recent data/logs inspected.
+- [x] Network access restored; malformed live response reproduced.
+- [x] Browser form control search returned real fares.
+- [x] Parser integrity and Top-flight inclusion patches with regression evidence.
+- [ ] Reliable live retrieval repair (still blocked on VPS response behavior).
+- [ ] Live isolated pipeline validation.
+- [ ] Historical recovery source and manifest.
+- [ ] Concrete rollout review, deployment and publication verification.

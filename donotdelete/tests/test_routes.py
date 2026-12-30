@@ -115,6 +115,14 @@ def test_batch_index_rejects_bad_n():
         routes.batch_index_for_date(routes.ROTATION_EPOCH, 0)
 
 
+def test_rotation_covers_all_routes_across_new_year(tmp_path):
+    days = [_dt.date(2026, 12, 31) + _dt.timedelta(days=i) for i in range(3)]
+    batches = [routes.current_batch(CITIES_15, 3, tmp_path, today=day) for day in days]
+    assert len({batch.index for batch in batches}) == 3
+    collected = [route for batch in batches for route in batch.routes]
+    assert len(collected) == len(set(collected)) == 210
+
+
 def test_current_batch_is_date_based(tmp_path):
     """current_batch derives the batch from the injected date — no state file."""
     day0 = routes.ROTATION_EPOCH               # index 0

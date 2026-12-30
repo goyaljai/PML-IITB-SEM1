@@ -1,16 +1,73 @@
 {
-  "historical_price_points_published": 720,
-  "duplicate_history_identities": 0,
-  "canonical_itinerary_rows_reconstructed": 0,
-  "original_missing_searches": 5086,
-  "new_serpapi_search_request_limit": 60,
-  "source_control_response_additional": 1,
+  "kind": "Partial historical provider-price recovery, separate from schema-v4 itinerary observations",
+  "historical_price_points_published": 25721,
+  "history_series": 1746,
   "covered_history_dates": [
     "2026-12-16",
     "2026-12-30"
   ],
-  "csv_sha256": "5715bb64d147d445c86c73073e731e2eafece7b173bf24582a9ffba360b9ae6b",
+  "source_response_count": 3130,
+  "duplicate_source_history_points_deduplicated": 0,
+  "provider_history_price_revisions": 0,
+  "deduplication_rule": "Latest source retrieval metadata for identical route/departure/history-timestamp/currency",
+  "excluded_source_data": {},
+  "daily_price_matches_for_logged_failed_queries": 910,
+  "original_failed_queries_with_logged_dates": 2856,
+  "original_missing_searches": 5086,
+  "historical_quality_flagged_rows": 291,
+  "unverified_original_no_flights_rows": 202,
+  "canonical_itinerary_rows_reconstructed": 0,
+  "csv_sha256": "7c1e998aff6fb540736b1d582ee882357cc78830b200f66be5f152b33c509630",
+  "line_endings": "LF, matching published Git CSV",
+  "job_reports": {
+    "full-recovery-outcomes.json": {
+      "targets": 3219,
+      "completed": 3219,
+      "new_requests": 3159,
+      "cached": 60,
+      "request_errors": 232,
+      "history_series": 1727,
+      "initial_searches_remaining": 11582,
+      "new_request_hard_budget": 9482,
+      "latest_verified_searches_remaining": 8628,
+      "final_searches_remaining": 8627,
+      "stopped_for_safety": false
+    },
+    "extra-async-outcomes.json": {
+      "targets": 136,
+      "new_async_submissions": 135,
+      "reused_control_submissions": 1,
+      "finished": 136,
+      "successful": 14,
+      "statuses": {
+        "Success": 14,
+        "provider_processing_deadline_reached": 122
+      },
+      "final_searches_remaining": 8628,
+      "archive_reads_submit_no_new_searches": true
+    },
+    "retry-async-outcomes.json": {
+      "targets": 232,
+      "new_async_submissions": 8,
+      "reused_control_submissions": 0,
+      "finished": 232,
+      "successful": 6,
+      "statuses": {
+        "provider_processing_deadline_reached": 2,
+        "Success": 6,
+        "submission_failed": 224
+      },
+      "final_searches_remaining": 8632,
+      "archive_reads_submit_no_new_searches": true
+    },
+    "archive-recheck-outcomes.json": {
+      "targets": 122,
+      "new_search_submissions": 0,
+      "statuses": {
+        "Error": 122
+      }
+    }
+  },
   "raw_evidence_directory": "/root/pml-flight-recovery/20261230/serpapi-captures",
-  "schema": "Supplementary provider history; does not use or replace collector schema v4",
-  "line_endings": "LF, matching the published Git CSV"
+  "prepared_at_utc": "2026-12-30T15:48:01.678212+00:00"
 }

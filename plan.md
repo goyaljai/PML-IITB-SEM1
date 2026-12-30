@@ -1,149 +1,168 @@
-# Fare collector repair and one-day proof
+# Flight collector repair, recovery and operations plan
 
-## Agreed sample
+Updated 2026-12-30T15:57:13.933240+00:00.
 
-Run one small sample on December 30, 2026 using account 1, with a hard ceiling
-of six Bright Data requests including canary and retries. Use the existing CLI,
-canary, adapter, pipeline, validator, writer and production pacing. Select
-PNQ–COK and PNQ–DEL from today's rotation slice 5, with horizons 1 and 7 days.
-This is four scheduled searches plus the BOM–DEL canary. All output is isolated
-under `/tmp/pml-brightdata-proof-*`; production cron, files and GitHub are untouched.
+## Scope and current status
 
-## Evidence already obtained
+The original checkout `/opt/PML-IITB-SEM1` runs the original eight scheduled
+cron entries. Bright Data is the primary HTML transport; repaired fast-flights
+parses the fares. On an individual route/date failure, the collector tries the
+original direct fetch. No flight collection uses SerpAPI at runtime.
 
-- Production direct fetching frequently gets generic pages, service errors or
-  bot checks; the same versions/query worked on the user's laptop. A permanent
-  IP ban has not been established.
-- Local parser patches distinguish invalid responses from true empty searches
-  and include Google's Top flights before Other flights. Baseline plus regression
-  suite: 124 passing tests before the API proof harness was added.
-- Account 1 authenticates and exposes SERP zone `serp_api1`. Its key cannot read
-  `/trials/free_tier` (403), so the remaining credit balance is not verified.
-- Initial SERP request returned a Proxy Error page. A subsequent browser-style
-  search URL returned 57 priced BOM–DEL itineraries for January 6; all routes
-  and departure dates matched. This is proof of access, not sustained reliability.
-- The two request formats differ, and one observation each does not establish
-  which difference caused success. The trial tests the new URL across routes.
-- Six offline harness tests pass: query preservation, no query mutation,
-  reservation before sending, request-budget enforcement, route/date rejection,
-  and exclusive private captures.
+Collection, validation, commit and GitHub publication were observed end to end.
+The collector is operational with incomplete provider coverage. A successful
+cron exit does not mean every planned query returned fares. Missing prices are
+retained as explicit gaps, never represented by fabricated production rows.
 
-## Acceptance for this sample
+## Completed work
 
-1. Canary succeeds, and all four requested route/horizon searches complete.
-2. Every returned itinerary matches the requested origin, destination and date;
-   connecting legs are continuous. Requests are INR, economy, one adult.
-3. No unexpected payload becomes a NoFlights observation. Inspect any genuine
-   empty results separately. Report parse errors, skipped entries and retries.
-4. CSV records pass the existing validator, match the run/date/horizon and have
-   unique run/route/horizon/category identities. Report fare counts and prices.
-5. At most six provider requests, with request reservations and private raw
-   response captures. Preserve actual collection timestamps; do not backdate.
-6. Production checkout stays clean and no external push occurs.
+- [x] Isolated diagnosis and review of the original parser, pipeline and cron flow.
+- [x] Parser guards for generic, malformed, service-error and unpriced responses.
+- [x] Include Top flights before Other flights, preserving Google's ordering.
+- [x] Decode Google's omitted zero hour correctly; preserve unknown external times.
+- [x] Capture query time once so dates/horizons stay consistent across midnight/New Year.
+- [x] Bright Data transport with route/date/connection and INR/economy/adult validation.
+- [x] All three accounts validated; atomic persistent quotas and account rotation.
+- [x] Per-search original direct fallback, including quota exhaustion.
+- [x] Pin the tested dependency versions, including typing_extensions.
+- [x] Repair unsupported Git LFS `--quiet` flags in both cron wrappers.
+- [x] Deploy to the main checkout and publish to the original GitHub repository.
+- [x] Observe the actual December 30, 15:17 UTC cron through its automatic push.
+- [x] Validate available historical recovery and publish separate quality annotations.
+- [ ] Complete and review the user-requested full-schema synthetic training copy.
+- [ ] Resolve remaining Google/provider fare availability; complete coverage is not established.
 
-A passing CLI exit alone is insufficient. This small sample cannot establish
-year-long reliability or prove that an intermittent access problem is permanent.
+## What failed and what was fixed
 
-## Next stages after sample review
+The sustained failure began December 16 in the 15:17 UTC slice. The VPS often
+received HTTP 200 with a generic page or a short/error payload instead of fares.
+The parser assumed a flight-list layout and either raised IndexError or could
+mistake a response without usable flights for NoFlights. The same pinned query
+worked on the user's laptop. Intermittent direct VPS fares were also observed:
+a permanent blanket IP ban was not established.
 
-1. Record actual results, latency, errors and row counts here and in the report.
-2. Validate the other two accounts when supplied, and confirm remaining quotas
-   through permitted API access or dashboard evidence. Keys stay outside Git.
-3. Add an opt-in fetch integration to the real adapter, with durable account/month
-   accounting, conservative credit reserves, explicit exhaustion errors and a
-   hard stop before free limits. Count uncertain/timeout requests conservatively.
-   The user confirms Bright Data permits the three-account arrangement.
-4. Run regression tests, an isolated complete slice and a local Git publication
-   rehearsal. Prepare the exact deployment diff, dependency handling and rollback.
-5. Review the concrete result with the user before replacing production content.
-   Observe subsequent actual cron runs and intended GitHub publication.
-6. Recover historical fare data only where provenance supports it. SerpAPI is
-   backfill-only. Current fares must not be assigned past observation dates.
+Some current pages have real itinerary entries whose prices are unavailable.
+Captured Pune–Surat pages explicitly contain unpriced itineraries or loading
+results. The parser cannot reconstruct a price absent from the response. It now
+identifies this condition separately and preserves any valid priced itineraries.
+The bounded text-query, browser-style and localization probes did not resolve
+that route. The managed Bright Data Flights discovery proof returned a provider
+crawler timeout; the Fetch proof returned a verification page. Neither proof
+became a production fallback or a fabricated fare source.
 
-## Capacity and risks
+## Observed original cron
 
-The scheduled 31-day baseline is 13,020 queries plus at least 248 canary calls.
-Three 5,000-credit pools leave 1,732 credits for retries and other use. Free
-credits are shared across products. Do not depend on automatic provider cutoff:
-official billing docs say excess can be charged or lead to a negative balance.
+- Scheduled entry: `17 15 * * * .../scripts/cron_slice.sh 6 8` (15:17 UTC, 20:47 IST).
+- Run ID: `20261230T151705Z`; completed at about 15:54 UTC.
+- Queries: **48 attempted, 33 with fares, 15 errors, zero NoFlights**.
+- Output: **91 rows, zero dropped rows**, 68.8% fare rate; configured gate is 60%.
+- Primary provider: **89 reserved requests**, including canary and retries;
+  account request counts were 28/31/30. Direct fallback ran 15 times, with zero successes.
+- Automatic data commit/push succeeded on attempt 1:
+  `fd184638443b17a7b7730e6bdc012e72c5fcc2e4`. VPS and GitHub heads matched at observation.
+- Full CSV audit: unchanged pre-run prefix and headers, no duplicate identities,
+  date/horizon/time/price/category inconsistencies or invalid connection intervals.
+- Missing searches: Pune–Surat all six horizons; Surat–Mumbai all six;
+  Surat–Ahmedabad horizons 3, 7 and 14. No synthetic rows were added to production.
+- Detailed evidence: `donotdelete/docs/CRON_ACCEPTANCE_2026_12_30.json`.
 
-The structured dataset endpoint supplied by the user is a separate product path.
-Its output and per-record billing require separate verification. This proof uses
-SERP raw HTML and the patched fast-flights models. No dataset request is made.
+The follow-up code commit is `ea89a817cd7fc4d0fa29d96141f0b4ffa9cf02ba`. All **151 regression tests** passed in
+both debug and deployed environments. `pip check`, shell syntax, supported LFS
+commands in an isolated Git rehearsal, and whitespace checks passed. The
+follow-up deployment preserved the exact CSV bytes and all crontab entries.
 
-Including Top flights corrects earlier incomplete counts and can change Best
-and Median selections; document the transition for model training. Existing
-automatic library upgrades and below-gate rc0 behavior need explicit rollout
-handling. Comprehensive prior audit evidence is in `PML plan.nd` and
-`donotdelete/docs/DEBUG_FINDINGS_2026_12_30.md`.
+## Historical recovery: December 16–29 complete UTC run days
 
-## Self-review
+The complete window has 5,880 planned searches: 592 represented by priced
+observations, 202 by unverified NoFlights markers and 5,086 with no rows.
+December 30 is partial and excluded from that full-day gap audit.
 
-The proof uses the unchanged application flow with a process-local fetch hook.
-It changes no deployed module, schedule, production lock or stored observations.
-The harness restricts query type, validates itinerary identity, sanitizes network
-errors, bounds response size and stores credentials outside the repository.
-It is a debug harness; its per-run cap does not replace the durable multi-account
-quota manager required before unattended operation.
+The recovery supplement contains **25,721 unique
+provider daily historical prices across 1,746 route/departure series**,
+covering provider history dates December 16–30. It includes 910
+daily prices matched to originally failed query dates using exact adapter logs.
+These values are retrospective daily provider history, not reconstructed
+Best/Cheapest/Median itinerary snapshots. Source IDs, retrieval timestamps,
+response hashes, exclusions and job counts are retained in the manifests.
 
-## Status
+SerpAPI was used only for this flight backfill. The bounded recovery and retry
+jobs have finished; the final verified remaining allowance was 8,632 searches.
+Some provider searches ended with HTTP 503 Error responses after long processing.
+The collector CSVs/logs are the only original material available. All 592 priced
+log entries were checked: their prices were already represented in the CSV.
+No additional original itinerary observations were recovered or invented.
 
-- [x] Isolated branch, diagnosis and parser regression fixes.
-- [x] First-account authentication and one successful 57-itinerary fetch.
-- [x] Bounded sample runner and offline safety tests.
-- [x] Small live CLI sample: 4/4 searches, 12 validated rows, six requests including a canary retry.
-- [x] All three accounts authenticated and each retrieved 57 matching fares. Durable quotas, monthly verification and fallback implemented; regression checks pass.
-- [x] Reviewed production rollout and GitHub code publication.
-- [ ] Observe the next real scheduled cron slice through data publication.
-- [x] Available historical recovery published separately; original itinerary gaps documented.
+Quality annotations flag **291 of 1,892 historical rows**: 202 unverified
+NoFlights markers and 89 priced rows with missing departure/arrival time
+metadata. No itinerary/date mismatch was found in this window. Unverified
+NoFlights is not evidence of verified absence of supply; preserve this distinction
+for model training. Identical prices across days alone do not prove stale data.
 
-## Deployment decisions and self-review update
+Files: `donotdelete/recovery/2026_12/`. The canonical monthly CSV is unchanged by
+recovery. Retrospective histories must not be used as features claimed to have
+been known at the original forecast time.
 
-- User explicitly authorized replacing deployed code/cron wrappers, pushing to the original repository and monitoring the next scheduled run before closing the task. Preserve the eight current cron times and unrelated jobs.
-- All three dashboard balances were confirmed as 5,000. Account 1 is conservatively seeded with eight earlier requests; accounts 2/3 have each used one native-adapter validation request recorded in the persistent ledger.
-- Monthly balance confirmation is manual, as explicitly selected by the user. Unverified new months disable Bright Data requests; the original direct fetch remains eligible as fallback. This is not guaranteed year-long unattended operation.
-- Fallback applies per route/date search, after Bright Data retries or immediately on quota exhaustion. It makes one direct attempt, validates itinerary identity and rejects unverified empty results. Neither source invents NoFlights for errors.
-- Native integration replay reproduced the four-search sample without live calls. Final CSV audit found missing midnight times: Google represents zero hour as null. Verified against visible 00:45/00:10 departures; parser decoding corrected and regression added. The strict normalizer still rejects genuinely unknown external times.
-- Regression suite reached 144 passing tests; shell syntax and installed dependency checks passed. Dependencies are now fixed to the exact validated versions; review before upgrades.
-- Credentials are stored outside Git with mode 0600. Quota reservations are atomic, persistent and conservative; corruption or missing initialized ledger fails closed. Account keys can rotate without resetting usage.
-- Backfill audit: 4,897 missing queries across full UTC days December 17–29. Fourteen historical provider price points were extracted to /root/pml-flight-recovery/20261230/provider-price-history.csv, separately from original itinerary data. Archive listing with the existing SerpAPI key returned 403; original itinerary recovery remains unavailable. No historical itinerary rows were fabricated or appended.
-- Deployment will wait for the active production cron wrapper to finish. Back up code, Git state, crontab, credentials and quota ledger; apply reviewed commits; test on VPS; push and compare remote SHA; monitor the 15:17 UTC slice through completion and publication.
-- Rollback uses git revert of the deployment commits, retaining data commits and all quota state. Never reset --hard or restore an old monthly CSV. Keep dependencies at a tested version and preserve the quota ledger/marker on rollback.
+## Synthetic training copy requested by the user
 
-## Final pre-deployment evidence
+The user authorized generating missing values for this limited gap and requested
+all original columns. A parallel offline task is preparing a separate training
+copy, using pre-gap historical itinerary templates and provider price anchors
+where identities are supported. It will include explicit synthetic source/run
+identifiers and a row-level provenance sidecar. Estimated itinerary details,
+ranking, result counts and observation times are not recovered observations.
 
-- Small live CLI sample completed: 4/4 fare searches, 12 CSV rows, no drops or query mismatches, six Bright Data requests. Run ID 20261230T123748Z; capture/report directory /tmp/pml-brightdata-proof-zuubyeh6. One canary verification-page failure was retried successfully.
-- Both additional accounts independently returned 57 matching BOM–DEL fares through the native adapter, cheapest INR 6,093.
-- Offline replay after midnight repair: /tmp/pml-final-parser-replay-6lksbegt/audit.json. Twelve rows, zero missing departure/arrival times, zero duplicates/date mismatches; no additional live requests. The earlier live sample remains an unchanged record of the pre-midnight-fix behavior.
-- Shell syntax checks and pip check passed. Tests now include concurrent reservations, persistent exhaustion, missing/corrupt ledger handling, no retry of exhausted quota, per-search direct fallback, wrong/empty fallback rejection and monthly-confirmation safety.
-- Budget-API permission failures mean monthly confirmation remains manual, selected by the user. The fourth account is optional extra capacity; none is configured yet.
-- Original production cron is still running and generating some intermittent direct fares. Therefore no permanent blanket IP ban is claimed. Deployment and Git publication are pending the old wrapper’s clean exit.
+Keep generated rows out of the production collector CSVs. Preserve every real
+row and retain missingness/uncertainty flags. Validate the estimation method on
+held-out real observations; never evaluate a forecasting model on fabricated
+labels as if they were ground truth. Review the artifact before integration
+with downstream models. No extra API searches are required for offline synthesis.
 
-## Historical recovery decision
+## Three-account capacity and monthly operations
 
-The user confirmed that no historical fare archives or backups exist outside the collector CSVs and logs. Complete historical itinerary backfill is unavailable. Keep the 4,897-query gap manifest and the 14 separately identified historical provider price points; do not relabel current fares or aggregates as old collector observations. This is a documented data limitation, not a pending promise to reconstruct those snapshots.
+The user selected **three accounts for now**. Each dashboard allowance was
+confirmed at 5,000. Local caps are 4,900 per account, total 14,700, reserving
+100 credits per account. Every uncertain request is counted before sending;
+quotas persist across processes, crashes and key changes. Do not delete the
+ledger or restore stale quota counts. The accounts must be dedicated or other
+usage must be included in balance confirmations.
 
-## Release validation
+A 31-day minimum is 13,020 route/date searches plus 248 canaries: **13,268**
+before retries, leaving **1,432** local retry credits. This observed slice used
+89 requests against a 49-request minimum. One sparse-route slice is not a
+month-wide forecast, but it does not establish that three accounts cover future
+retries. A fourth is recommended as additional capacity if supplied; it does
+not repair unavailable fares. Monitor a complete rotation before projecting
+monthly consumption. The local caps prevent accidental use beyond the verified
+free budget; exhaustion immediately permits the original direct fallback.
 
-146 tests pass. The finalized parser replay has all twelve departure and arrival times present, with no duplicate identities or date/horizon mismatches. Credential scans found none of the three API keys in repository files. Dependency consistency and shell syntax checks passed. Local commit/push rehearsal verifies twelve plain-CSV data rows against a temporary filesystem remote.
+The user chose manual monthly balance confirmation because all current keys
+return 403 on the balance endpoint. Bright Data's documented free allowance is
+recurring, but future availability, pricing, eligibility and key expiry cannot
+be guaranteed for 1.5–2 years. Key expiry dates remain unverified. Confirm actual
+dashboard balances after renewal using
+`scripts/confirm_brightdata_month.py --month YYYY-MM --remaining ...`.
+Unverified new months disable Bright Data until confirmation; direct fallback
+remains eligible. January is not pre-authorized from an assumed future balance.
+See `donotdelete/docs/BRIGHTDATA_OPERATIONS.md` for the exact procedure.
 
-## Deployment completed — December 30, 13:04 UTC
+The separate `goyaljai/flight-data` context collector still uses its existing
+SerpAPI weather snapshots: 15 cities twice daily, at least 30 searches/day.
+It was not changed by this flight repair. No flight-backfill process remains
+scheduled or running.
 
-- Applied reviewed commits after the old slice wrapper finished cleanly. Pre-deployment data commit: b991d2a93be468c43160f1346e12c95bdf0bb42a.
-- Deployed/published head: b7f0e6088b85779e77c2385d1e537f277c7383f9. Production tests: 146 passed. Local and GitHub heads matched; checkout clean.
-- Backup: /root/pml-flight-deploy-backups/20261230T130431Z, including repository bundle, exact pre-deployment CSV, crontab, credentials and quota state. Deployment verified CSV bytes and cron schedule unchanged.
-- Production canary at 13:05 UTC succeeded on the first attempt using account 1: 57 fares, cheapest INR 6,093. This is a health check, not the scheduled-run acceptance result.
-- Next real cron slice: December 30 at 15:17 UTC (slice 6/8). Continue monitoring through scraper completion, CSV validation, commit and GitHub push; fix any confirmed issue before closing.
-- User authorized bounded partial historical recovery through SerpAPI and accepts explicit unrecoverable gaps. The recovery job is in progress with a maximum of 60 search requests and verified account headroom. Preserve historical aggregate provenance in a separate recovery table.
+## Deployment, rollback and next checks
 
-## Partial historical recovery completed
+Production code is in the original repository and cron paths. Debug code is not
+scheduled. Original eight UTC times remain 00:17, 03:17, 06:17, 09:17, 12:17,
+15:17, 18:17 and 21:17. The next scheduled slice is 18:17 UTC today.
 
-Published supplement: donotdelete/recovery/2026_12/provider_price_history.csv, containing 672 unique historical provider price points for December 17–30. Its publication manifest records the CSV hash, source search IDs and limits. Sixty targeted SerpAPI searches plus the earlier control response supplied the history. No canonical itinerary rows were fabricated. The 4,897 original missing-search identities remain in missing-searches.json. All 386 historical priced log entries were checked; none supplied a price missing from the snapshot. Other API options and access limitations are recorded in alternative-source-review.json.
+Latest follow-up backup: `/root/pml-flight-deploy-backups/20261230T155452Z-post-cron`. It includes Git bundle, exact
+post-cron CSV, crontab and private quota state. Initial deployment backup is
+`/root/pml-flight-deploy-backups/20261230T130431Z`.
 
-## Recovery scope extended to the onset day
-
-Re-extracted already saved responses to include December 16: 720 unique historical provider price points covering December 16–30, without additional API calls. The full-day gap audit now includes December 16–29 and records 5086 missing queries. December 30 remains partial and excluded. Earlier 672-point/4,897-gap figures applied to the narrower December 17 onward scope. Publication manifest and README reflect the expanded scope.
-
-## Midnight-boundary self-review repair
-
-Continued review confirmed that row construction recalculated time after the network call. A search crossing midnight in India could therefore query one date and record another. The pipeline now captures query-start time once and shares it across query, Best/Cheapest/Median and NoFlights row metadata. This matches the existing SCHEMA.md definition of Scrape_Timestamp (when the search was issued) and keeps horizon/date identities correct across New Year. Regression tests explicitly move the clock from 23:59:59 on December 31 to 00:00:02 on January 1 during both priced and empty fetches. All 148 tests passed in debug and deployed environments. Production data bytes were unchanged by the patch; backup is /root/pml-flight-deploy-backups/20261230T1429-midnight.
+Rollback by reverting reviewed code commits while retaining data commits and
+current quota state. Never reset --hard, restore an old monthly CSV or reset
+account usage. Preserve the quota database and its initialized marker together.
+Future reviews should check fare coverage, source errors, retry consumption and
+remote data publication as well as process exit status. Schema-v4 duration
+continues to mean the sum of flight-leg durations, with layovers recorded separately.

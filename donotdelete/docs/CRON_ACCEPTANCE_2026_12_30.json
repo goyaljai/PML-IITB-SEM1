@@ -1,0 +1,161 @@
+{
+  "observation": {
+    "utc": "2026-12-30T15:54:44.336518+00:00",
+    "expected_original_cron_utc": "2026-12-30T15:17:00+00:00",
+    "phase": "original_cron_finished",
+    "minutes_until_start": 0,
+    "quota_reservations": {
+      "account_1": 43,
+      "account_2": 36,
+      "account_3": 35
+    },
+    "log": "/opt/PML-IITB-SEM1/donotdelete/logs/cron-slice-6of8-20261230T151701Z.log",
+    "brightdata_attempts": 89,
+    "brightdata_accepted_searches": 34,
+    "direct_fallback_attempts": 15,
+    "direct_fallback_successes": 0,
+    "account_request_counts": {
+      "account_1": 28,
+      "account_2": 31,
+      "account_3": 30
+    },
+    "run_id": "20261230T151705Z",
+    "csv_rows_so_far": 91,
+    "recorded_searches_so_far": 33,
+    "summary": {
+      "attempted": "48",
+      "with_fares": "33",
+      "no_flights": "0",
+      "errored": "15",
+      "rows_written": "91",
+      "rows_dropped": "0",
+      "fare_rate_pct": "68.8",
+      "budget_hit": "False"
+    },
+    "exit_code": 0,
+    "push_reported": true,
+    "local_head": "fd184638443b17a7b7730e6bdc012e72c5fcc2e4",
+    "remote_head": "fd184638443b17a7b7730e6bdc012e72c5fcc2e4",
+    "github_head_matches": true
+  },
+  "csv_audit": {
+    "run_id": "20261230T151705Z",
+    "phase": "original_cron_finished",
+    "original_csv_prefix_preserved": true,
+    "schema_headers_unchanged": true,
+    "rows": 91,
+    "searches": 33,
+    "expected_searches": 48,
+    "missing_searches": [
+      [
+        "PNQ",
+        "STV",
+        "1"
+      ],
+      [
+        "PNQ",
+        "STV",
+        "14"
+      ],
+      [
+        "PNQ",
+        "STV",
+        "3"
+      ],
+      [
+        "PNQ",
+        "STV",
+        "30"
+      ],
+      [
+        "PNQ",
+        "STV",
+        "60"
+      ],
+      [
+        "PNQ",
+        "STV",
+        "7"
+      ],
+      [
+        "STV",
+        "AMD",
+        "14"
+      ],
+      [
+        "STV",
+        "AMD",
+        "3"
+      ],
+      [
+        "STV",
+        "AMD",
+        "7"
+      ],
+      [
+        "STV",
+        "BOM",
+        "1"
+      ],
+      [
+        "STV",
+        "BOM",
+        "14"
+      ],
+      [
+        "STV",
+        "BOM",
+        "3"
+      ],
+      [
+        "STV",
+        "BOM",
+        "30"
+      ],
+      [
+        "STV",
+        "BOM",
+        "60"
+      ],
+      [
+        "STV",
+        "BOM",
+        "7"
+      ]
+    ],
+    "unexpected_searches": [],
+    "duplicate_row_identities": 0,
+    "validation_errors": {},
+    "categories": {
+      "Best": 33,
+      "Cheapest": 33,
+      "Median": 25
+    },
+    "summary": {
+      "attempted": "48",
+      "with_fares": "33",
+      "no_flights": "0",
+      "errored": "15",
+      "rows_written": "91",
+      "rows_dropped": "0",
+      "fare_rate_pct": "68.8",
+      "budget_hit": "False"
+    },
+    "account_requests": {
+      "account_1": 28,
+      "account_2": 31,
+      "account_3": 30
+    },
+    "github_head_matches": true,
+    "passed": false,
+    "data_integrity_passed": true,
+    "publication_passed": true,
+    "coverage_gate_passed": true,
+    "full_search_coverage": false,
+    "operational_checks_passed": true
+  },
+  "followup_code_commit": "ea89a817cd7fc4d0fa29d96141f0b4ffa9cf02ba",
+  "tests_passed": 151,
+  "original_data_unchanged_by_followup": true,
+  "cron_schedule_unchanged": true
+}

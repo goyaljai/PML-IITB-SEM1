@@ -1,0 +1,114 @@
+{
+  "window_utc_run_dates": [
+    "2026-12-16",
+    "2026-12-29"
+  ],
+  "rows_examined": 1892,
+  "categories": {
+    "Best": 592,
+    "Cheapest": 592,
+    "Median": 506,
+    "NoFlights": 202
+  },
+  "flagged_rows": 291,
+  "priced_rows_missing_times": 89,
+  "flag_counts": {
+    "missing_arrival_iso": 50,
+    "missing_arrival_time": 50,
+    "missing_departure_iso": 39,
+    "missing_departure_time": 39,
+    "no_flights_not_independently_verified_no_raw_response": 202
+  },
+  "daily": {
+    "20261216": {
+      "rows": 622,
+      "priced_rows": 597,
+      "no_flights_rows": 25,
+      "flagged_rows": 72
+    },
+    "20261217": {
+      "rows": 77,
+      "priced_rows": 72,
+      "no_flights_rows": 5,
+      "flagged_rows": 9
+    },
+    "20261218": {
+      "rows": 80,
+      "priced_rows": 55,
+      "no_flights_rows": 25,
+      "flagged_rows": 27
+    },
+    "20261219": {
+      "rows": 66,
+      "priced_rows": 59,
+      "no_flights_rows": 7,
+      "flagged_rows": 14
+    },
+    "20261220": {
+      "rows": 87,
+      "priced_rows": 69,
+      "no_flights_rows": 18,
+      "flagged_rows": 22
+    },
+    "20261221": {
+      "rows": 151,
+      "priced_rows": 129,
+      "no_flights_rows": 22,
+      "flagged_rows": 22
+    },
+    "20261222": {
+      "rows": 229,
+      "priced_rows": 198,
+      "no_flights_rows": 31,
+      "flagged_rows": 38
+    },
+    "20261223": {
+      "rows": 57,
+      "priced_rows": 53,
+      "no_flights_rows": 4,
+      "flagged_rows": 6
+    },
+    "20261224": {
+      "rows": 95,
+      "priced_rows": 86,
+      "no_flights_rows": 9,
+      "flagged_rows": 9
+    },
+    "20261225": {
+      "rows": 114,
+      "priced_rows": 100,
+      "no_flights_rows": 14,
+      "flagged_rows": 21
+    },
+    "20261226": {
+      "rows": 70,
+      "priced_rows": 64,
+      "no_flights_rows": 6,
+      "flagged_rows": 9
+    },
+    "20261227": {
+      "rows": 124,
+      "priced_rows": 105,
+      "no_flights_rows": 19,
+      "flagged_rows": 19
+    },
+    "20261228": {
+      "rows": 70,
+      "priced_rows": 59,
+      "no_flights_rows": 11,
+      "flagged_rows": 16
+    },
+    "20261229": {
+      "rows": 50,
+      "priced_rows": 44,
+      "no_flights_rows": 6,
+      "flagged_rows": 7
+    }
+  },
+  "original_data_modified": false,
+  "row_hash_definition": "SHA256 of JSON-sorted CSV row dictionary, Python json.dumps default spacing",
+  "no_flights_interpretation": "Unverified, not proven false: no saved raw response exists to distinguish real empty searches from generic/error pages.",
+  "missing_time_interpretation": "Retained as original missing metadata; do not impute an exact hour or flight identity.",
+  "duration_definition": "Schema-v4 Total_Duration_Mins is sum of flight-leg durations, excluding layovers.",
+  "repeated_fares_interpretation": "Identical prices across dates alone do not prove stale data."
+}

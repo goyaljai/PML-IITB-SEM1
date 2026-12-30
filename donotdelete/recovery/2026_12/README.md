@@ -1,36 +1,53 @@
 # Partial historical fare recovery, December 2026
 
-`provider_price_history.csv` contains **720 provider historical price points**
-for December 16–30, recovered from SerpAPI Google Flights price insights. These
-are dated route/departure-date price-history points. They do not reconstruct
-original Best/Cheapest/Median itineraries or their exact collection times.
+`provider_price_history.csv` contains **25,721 unique provider historical price points**
+for December 16–30, across 1,746 route/departure-date series. These
+are dated daily provider price-history values. They do not reconstruct original
+Best/Cheapest/Median itineraries or their exact intraday observation times.
 
-Each record retains the provider's historical timestamp, route, departure date,
-currency, retrieval time, search ID and a hash of the retained source response.
-Raw evidence is stored privately on the VPS, outside Git. No API keys are stored
-in this directory. The date is interpreted in Asia/Kolkata, matching the
-collector's display timezone.
+Each row retains historical timestamp, route, departure date, INR price, retrieval
+time, source search ID and a hash of the retained private response. All requests
+use one-way, economy, one adult and INR. Raw source evidence remains on the VPS.
+Only validated fields are published; API keys are excluded. Exact duplicate
+history identities are deduplicated by latest retrieval. Provider revisions are
+listed separately; they are not silently treated as separate observations.
 
-The separate recovery table deliberately leaves the existing schema-v4 monthly
-CSV unchanged. It cannot provide original ranking, result counts, carrier,
-aircraft, connections, emissions or observation timestamps for missed searches.
-Do not substitute a current itinerary or relabel a provider history point as a
-past collector snapshot. Join this supplement explicitly for a model that can
-use that distinct type of evidence.
+`daily_prices_for_logged_failed_queries.csv` links 910 available daily
+provider values to originally failed queries using the actual requested dates
+from original adapter logs. Those logs preserve query identity, not a successful
+historical fare observation. This mapping must not be interpreted as recovery of
+the original intraday price, itinerary ranking, result count or flight details.
 
-The audit found **5,086 missing route/horizon searches** across the complete UTC
-run days December 16–29. December 30 was partial at audit time and is excluded
-from that count. The missing-query manifest preserves these gaps. They remain
-gaps in the original collector series despite the partial provider histories.
+The existing schema-v4 monthly itinerary CSV is unchanged. Do not relabel these
+daily histories as original collector rows or infer missing carriers, aircraft,
+connections, emissions, result counts, category ranking or observation times.
+Join this supplement explicitly for models that can use the distinct evidence.
+Keep retrieval timestamps and provider revision records: later-retrieved histories
+must not be treated as features known at the original forecast time.
 
-Logs contained 592 priced search entries during the audited period. Every
-logged Best/Cheapest price was already represented in the saved CSV snapshot;
-no additional original observations were recovered from logs. The user confirmed
-there were no other saved responses or backups. SerpAPI archive listing returned
-403 with the available account; it cannot create searches never performed.
+The coverage audit records **5,086 missing route/horizon searches** across the
+complete UTC run days December 16–29. December 30 was partial at audit time and
+is excluded. The original itinerary gaps remain explicit. All 592 priced log
+entries were checked: every logged Best/Cheapest price was already in the CSV
+snapshot. No original itinerary observations could be recovered from logs, and
+the user confirmed no saved responses/backups existed elsewhere.
 
-Recovery used at most 60 new SerpAPI searches plus one earlier control response.
-All recovered history rows were checked for unique route/departure/timestamp/
-currency identities, positive prices, date range and source provenance. Other
-potential sources and their access limitations are documented in
-`alternative-source-review.json`. No paid data purchase was made.
+Recovery queried still-searchable departure dates associated with the gaps,
+then added exact logged dates where midnight behavior made scheduled-date
+estimation insufficient. Provider accounts were checked periodically, with a
+2,000-search reserve plus a scheduling margin for other use. Network failures
+were retained for bounded retry. Job counts and final verified balances are in
+the publication manifest. No paid data purchase was made.
+
+`historical_quality_flags.csv` separately annotates 291 of
+1,892 original rows examined over complete UTC run days
+December 16–29. There are 202 unverified
+NoFlights markers and 89 priced rows with missing departure or arrival time
+metadata. Unverified does not mean proven false: absent raw responses prevent
+checking the original empty-page claim. Keep these labels out of models that
+require verified absence of supply. The audit found no recorded itinerary/date
+mismatches in this window. Original rows and timestamps are preserved. Identical
+fares across days alone do not establish stale data.
+
+Other providers and access limitations are recorded in the source review. No
+verified free source recreates the original complete Google itinerary snapshots.

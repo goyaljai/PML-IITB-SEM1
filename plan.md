@@ -143,3 +143,7 @@ Published supplement: donotdelete/recovery/2026_12/provider_price_history.csv, c
 ## Recovery scope extended to the onset day
 
 Re-extracted already saved responses to include December 16: 720 unique historical provider price points covering December 16–30, without additional API calls. The full-day gap audit now includes December 16–29 and records 5086 missing queries. December 30 remains partial and excluded. Earlier 672-point/4,897-gap figures applied to the narrower December 17 onward scope. Publication manifest and README reflect the expanded scope.
+
+## Midnight-boundary self-review repair
+
+Continued review confirmed that row construction recalculated time after the network call. A search crossing midnight in India could therefore query one date and record another. The pipeline now captures query-start time once and shares it across query, Best/Cheapest/Median and NoFlights row metadata. This matches the existing SCHEMA.md definition of Scrape_Timestamp (when the search was issued) and keeps horizon/date identities correct across New Year. Regression tests explicitly move the clock from 23:59:59 on December 31 to 00:00:02 on January 1 during both priced and empty fetches. All 148 tests passed in debug and deployed environments. Production data bytes were unchanged by the patch; backup is /root/pml-flight-deploy-backups/20261230T1429-midnight.

@@ -312,6 +312,10 @@ def run(
                     backoff_max=cfg.backoff_max_seconds,
                     backoff_jitter=cfg.backoff_jitter_seconds,
                     sleep_fn=sleep_fn,
+                    fetch_provider=cfg.fetch_provider,
+                    brightdata_direct_fallback=cfg.brightdata_direct_fallback,
+                    brightdata_credentials=cfg.brightdata_credentials,
+                    brightdata_quota_db=cfg.brightdata_quota_db,
                 )
             except FlightsNotFound:
                 # API returned cleanly but with zero flights — record the absence.

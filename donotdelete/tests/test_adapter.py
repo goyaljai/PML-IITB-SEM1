@@ -107,6 +107,10 @@ def fake_fast_flights(monkeypatch):
 
     # Hook the caller is meant to set: mod.get_flights = some_callable
     monkeypatch.setitem(sys.modules, "fast_flights", mod)
+    # A fake package must not mutate a real parser already imported by other
+    # integration tests. Dedicated parser-patch tests exercise that separately.
+    from scraper import adapter
+    monkeypatch.setattr(adapter, "_install_parser_patch", lambda: None)
     return mod
 
 

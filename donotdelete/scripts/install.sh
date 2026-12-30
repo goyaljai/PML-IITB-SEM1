@@ -68,7 +68,7 @@ fi
 # shellcheck disable=SC1091
 source "$VENV/bin/activate"
 python -m pip install --quiet --upgrade pip wheel
-python -m pip install --quiet --upgrade fast-flights PyYAML typing_extensions
+python -m pip install --quiet --upgrade -r "$SCRAPER_BASE/requirements-collector.txt"
 echo "==> venv ready (fast_flights $(python -c 'import fast_flights; print(getattr(fast_flights, "__version__", "?"))'))"
 python -m pip install --quiet --upgrade pytest
 

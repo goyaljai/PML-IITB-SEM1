@@ -37,6 +37,12 @@ days_out: [1, 3, 7, 14, 30, 60]
 # counter, so the same batch is retried tomorrow.
 batches: 3
 
+# Google HTML fetched through Bright Data; credentials and quotas stay off Git.
+fetch_provider: brightdata
+brightdata_direct_fallback: true
+brightdata_credentials: /root/.config/pml-flight-debug/brightdata.json
+brightdata_quota_db: /root/.config/pml-flight-debug/brightdata-usage.sqlite
+
 # ── Paths (relative to donotdelete/) ────────────────────────────────────────
 data_dir: data
 log_dir: logs

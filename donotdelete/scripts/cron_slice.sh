@@ -95,10 +95,10 @@ fi
 source "$VENV/bin/activate"
 echo "python=$(python -V 2>&1) at $(command -v python)"
 
-# ── 3) Refresh fast-flights to latest before every run ──────────────────────
-echo "--- pip upgrade ---"
+# ── 3) Ensure the regression-tested collector dependencies ─────────────────
+echo "--- validated collector dependencies ---"
 python -m pip install --quiet --upgrade pip || echo "WARN: pip self-upgrade failed"
-python -m pip install --quiet --upgrade fast-flights PyYAML typing_extensions \
+python -m pip install --quiet --upgrade -r "$SCRAPER_BASE/requirements-collector.txt" \
   || echo "WARN: pip upgrade failed; falling back to currently-installed version"
 python -c "import fast_flights; from importlib.metadata import version, PackageNotFoundError
 try: v = version('fast-flights')

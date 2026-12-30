@@ -91,6 +91,10 @@ DEFAULTS: dict[str, Any] = {
     "log_dir": "logs",
     "state_dir": "data",
     "lock_file": ".lock",
+    "fetch_provider": "direct",
+    "brightdata_direct_fallback": False,
+    "brightdata_credentials": "/root/.config/pml-flight-debug/brightdata.json",
+    "brightdata_quota_db": "/root/.config/pml-flight-debug/brightdata-usage.sqlite",
 
     # ── Pacing — target ≤ 2 h per daily batch ──────────────────────────────
     # 70 routes × 6 horizons = 420 calls. With ~15 s inter-call delay and
@@ -203,6 +207,10 @@ class Config:
     display_timezone: str
     # Resolved at load time — the root directory of the scraper install.
     base_dir: Path = field(default_factory=lambda: Path.cwd())
+    fetch_provider: str = "direct"
+    brightdata_credentials: Path | None = None
+    brightdata_quota_db: Path | None = None
+    brightdata_direct_fallback: bool = False
 
     @property
     def display_tz(self) -> tzinfo:
@@ -295,9 +303,15 @@ def load(config_path: Path | str | None = None, base_dir: Path | None = None) ->
         currency=str(merged["currency"]),
         display_timezone=str(merged["display_timezone"]),
         base_dir=base,
+        fetch_provider=str(merged["fetch_provider"]),
+        brightdata_direct_fallback=bool(merged["brightdata_direct_fallback"]),
+        brightdata_credentials=_path(merged["brightdata_credentials"]),
+        brightdata_quota_db=_path(merged["brightdata_quota_db"]),
     )
 
     # Sanity bounds — catch nonsense config before the run starts.
+    if cfg.fetch_provider not in ("direct", "brightdata"):
+        raise ValueError("fetch_provider must be direct or brightdata")
     if cfg.delay_min_seconds < 0 or cfg.delay_max_seconds < cfg.delay_min_seconds:
         raise ValueError("delay_min_seconds ≤ delay_max_seconds and both ≥ 0")
     if cfg.max_attempts < 1:

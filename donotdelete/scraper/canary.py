@@ -19,6 +19,7 @@ import logging
 import time
 from datetime import datetime, timedelta, timezone
 from typing import Callable
+from pathlib import Path
 
 from . import adapter
 
@@ -42,6 +43,10 @@ def run(
     currency: str = "INR",
     now_fn: Callable[[], float] = time.monotonic,
     sleep_fn: Callable[[float], None] = time.sleep,
+    fetch_provider: str = "direct",
+    brightdata_direct_fallback: bool = False,
+    brightdata_credentials: Path | None = None,
+    brightdata_quota_db: Path | None = None,
 ) -> bool:
     """Return True iff at least one priced flight comes back within the window."""
     target_date = (datetime.now(timezone.utc) + timedelta(days=days_out)).strftime("%Y-%m-%d")
@@ -69,6 +74,10 @@ def run(
                 backoff_max=backoff_max,
                 backoff_jitter=backoff_jitter,
                 sleep_fn=sleep_fn,
+                fetch_provider=fetch_provider,
+                brightdata_direct_fallback=brightdata_direct_fallback,
+                brightdata_credentials=brightdata_credentials,
+                brightdata_quota_db=brightdata_quota_db,
             )
         except adapter.FlightsNotFound:
             log.info("canary probe %d: empty (likely warm-up); retrying", attempt)

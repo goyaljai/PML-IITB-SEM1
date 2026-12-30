@@ -77,16 +77,16 @@ fi
 source "$VENV/bin/activate"
 echo "python=$(python -V 2>&1) at $(command -v python)"
 
-# ── 3) Refresh fast-flights to latest before every run ──────────────────────
-# Project requirement: never pin a fast-flights version; always pull latest.
+# ── 3) Ensure the regression-tested collector dependencies ─────────────────
+# Dependency updates must pass the debug parser/live checks before rollout.
 # typing_extensions is a transitive dep that's been seen missing from a clean
 # install of fast-flights==3.0.2 — installing it eagerly is cheap insurance.
-echo "--- pip upgrade ---"
+echo "--- validated collector dependencies ---"
 # A transient PyPI failure should NOT kill the day's scrape — if the previous
 # run's fast-flights is still importable, that's good enough. Only fail hard
 # if neither the upgrade NOR the prior version yields a working import.
 python -m pip install --quiet --upgrade pip || echo "WARN: pip self-upgrade failed"
-python -m pip install --quiet --upgrade fast-flights PyYAML typing_extensions \
+python -m pip install --quiet --upgrade -r "$SCRAPER_BASE/requirements-collector.txt" \
   || echo "WARN: pip upgrade failed; falling back to currently-installed version"
 # fast_flights does not expose __version__, so read the *installed distribution*
 # version via importlib.metadata — this is what confirms the pre-run upgrade

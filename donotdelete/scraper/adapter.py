@@ -26,6 +26,7 @@ import time
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime
+from pathlib import Path
 from typing import Generator, Iterable, Optional
 
 # Lazy import of fast_flights — kept inside functions so the rest of the
@@ -318,6 +319,16 @@ def _install_parser_patch() -> None:
 
     import json as _json
 
+    def _js_time(value):
+        # Google elides zero components: [None,45] is 00:45, not an
+        # unknown hour. Verified against visible midnight departures in
+        # the captured PNQ–COK/DEL pages and upstream 3.1.0's _parse_time.
+        # Entirely absent/empty values remain unknown to the normalizer.
+        if isinstance(value, (list, tuple)) and 1 <= len(value) <= 2:
+            return (value[0] if value[0] is not None else 0,
+                    value[1] if len(value) > 1 and value[1] is not None else 0)
+        return value
+
     def _resilient_parse_js(js: str):
         # A successful HTTP response can be a generic page or service error.
         # Neither is evidence that this route has no flights.
@@ -373,8 +384,8 @@ def _install_parser_patch() -> None:
                     sg_flights.append(SingleFlight(
                         from_airport=Airport(code=sf[3], name=sf[4]),
                         to_airport=Airport(code=sf[6], name=sf[5]),
-                        departure=SimpleDatetime(date=sf[20], time=sf[8]),
-                        arrival=SimpleDatetime(date=sf[21], time=sf[10]),
+                        departure=SimpleDatetime(date=sf[20], time=_js_time(sf[8])),
+                        arrival=SimpleDatetime(date=sf[21], time=_js_time(sf[10])),
                         duration=sf[11],
                         plane_type=sf[17],
                     ))
@@ -421,6 +432,11 @@ def search_flights(
     backoff_max: float = 30.0,
     backoff_jitter: float = 1.5,
     sleep_fn=time.sleep,  # injectable for tests
+    fetch_provider: str = "direct",
+    brightdata_credentials: Path | None = None,
+    brightdata_quota_db: Path | None = None,
+    brightdata_direct_fallback: bool = False,
+    verify_identity: bool = False,
 ) -> list[NormalizedFlight]:
     """Search Google Flights for ``origin → destination`` on ``date_str``.
 
@@ -452,6 +468,20 @@ def search_flights(
 
     if max_attempts < 1:
         raise ValueError("max_attempts must be ≥ 1")
+    if fetch_provider not in ("direct", "brightdata"):
+        raise ValueError("fetch_provider must be direct or brightdata")
+
+    def direct_fallback():
+        log.warning("Bright Data unavailable; attempting original direct fetch for %s→%s on %s",
+                    origin, destination, date_str)
+        result = search_flights(
+            origin=origin, destination=destination, date_str=date_str, cabin=cabin,
+            adults=adults, currency=currency, timeout_seconds=timeout_seconds,
+            max_attempts=1, sleep_fn=sleep_fn, fetch_provider="direct", verify_identity=True,
+        )
+        log.info("Direct fallback succeeded: %d fares for %s→%s on %s",
+                 len(result), origin, destination, date_str)
+        return result
 
     last_exc: Optional[Exception] = None
     last_empty = False
@@ -470,7 +500,18 @@ def search_flights(
                 currency=currency,                               # type: ignore[arg-type]
             )
             with _call_timeout(timeout_seconds):
-                result = get_flights(q)
+                if fetch_provider == "brightdata":
+                    from .brightdata import search, QuotaUnavailable
+                    if brightdata_credentials is None or brightdata_quota_db is None:
+                        raise AdapterError("Bright Data requires credential and quota-ledger paths")
+                    result = search(q, brightdata_credentials, brightdata_quota_db, timeout_seconds)
+                else:
+                    result = get_flights(q)
+                    if verify_identity:
+                        from .brightdata import validate_itineraries
+                        if not result:
+                            raise InvalidFlightResponse("Direct fallback returned an unverified empty result")
+                        validate_itineraries(q, result)
         except _FfNotFound as e:
             last_empty = True
             last_exc = FlightsNotFound(f"{origin}→{destination} {date_str}: {e}")
@@ -486,6 +527,12 @@ def search_flights(
                 attempt, max_attempts, origin, destination, date_str,
             )
         except Exception as e:  # noqa: BLE001 - all other library errors → retry
+            if fetch_provider == "brightdata":
+                from .brightdata import QuotaUnavailable
+                if isinstance(e, QuotaUnavailable):
+                    if brightdata_direct_fallback:
+                        return direct_fallback()
+                    raise
             last_empty = False
             last_exc = AdapterError(f"fast-flights error: {type(e).__name__}: {e}")
             log.warning(
@@ -509,6 +556,8 @@ def search_flights(
             sleep_fn(delay)
 
     assert last_exc is not None
+    if fetch_provider == "brightdata" and brightdata_direct_fallback:
+        return direct_fallback()
     if last_empty:
         raise last_exc                                       # FlightsNotFound
     raise last_exc                                           # APITimeout or AdapterError

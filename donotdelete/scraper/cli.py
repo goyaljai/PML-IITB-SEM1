@@ -139,6 +139,10 @@ def main(argv: list[str] | None = None) -> int:
             cabin=cfg.cabin,
             adults=cfg.adults,
             currency=cfg.currency,
+            fetch_provider=cfg.fetch_provider,
+            brightdata_direct_fallback=cfg.brightdata_direct_fallback,
+            brightdata_credentials=cfg.brightdata_credentials,
+            brightdata_quota_db=cfg.brightdata_quota_db,
         )
         return EXIT_OK if ok else EXIT_CANARY
 
@@ -167,6 +171,10 @@ def main(argv: list[str] | None = None) -> int:
                 cabin=cfg.cabin,
                 adults=cfg.adults,
                 currency=cfg.currency,
+                fetch_provider=cfg.fetch_provider,
+                brightdata_direct_fallback=cfg.brightdata_direct_fallback,
+                brightdata_credentials=cfg.brightdata_credentials,
+                brightdata_quota_db=cfg.brightdata_quota_db,
             )
             if not ok:
                 log.error("canary failed — aborting before scrape")

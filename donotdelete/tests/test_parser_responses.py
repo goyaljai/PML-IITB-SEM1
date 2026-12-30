@@ -81,6 +81,16 @@ def test_mixed_entries_preserve_good_fares(patched_parser):
     assert flights[0].flights[-1].to_airport.code == "DEL"
 
 
+def test_google_omitted_zero_hour_is_midnight(patched_parser):
+    entry=good_entry()
+    entry[0][2][0][8]=[None,45]
+    entry[0][2][0][10]=[2,25]
+    flights=patched_parser.parse_js(script(payload_with([entry])))
+    normalized=adapter._normalize(flights[0])
+    assert normalized.departure_dt.isoformat()=='2027-01-06T00:45:00'
+    assert normalized.arrival_dt.isoformat()=='2027-01-06T02:25:00'
+
+
 def test_top_flights_are_included_before_other_flights(patched_parser):
     top, other = good_entry(), good_entry()
     top[1][0][1], other[1][0][1] = 7000, 6093

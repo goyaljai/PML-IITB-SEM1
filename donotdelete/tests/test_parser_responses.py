@@ -81,6 +81,22 @@ def test_mixed_entries_preserve_good_fares(patched_parser):
     assert flights[0].flights[-1].to_airport.code == "DEL"
 
 
+@pytest.mark.parametrize("offer", [[], [None, None]])
+def test_unavailable_prices_are_errors_not_zero_fares(patched_parser, offer):
+    entry = good_entry()
+    entry[1][0] = offer
+    with pytest.raises(adapter.InvalidFlightResponse, match="prices unavailable"):
+        patched_parser.parse_js(script(payload_with([entry])))
+
+
+def test_unpriced_itineraries_do_not_discard_available_prices(patched_parser):
+    unpriced = good_entry()
+    unpriced[1][0] = []
+    flights = patched_parser.parse_js(script(payload_with([unpriced, good_entry()])))
+    assert len(flights) == 1
+    assert adapter._normalize(flights[0]).price == 6093
+
+
 def test_google_omitted_zero_hour_is_midnight(patched_parser):
     entry=good_entry()
     entry[0][2][0][8]=[None,45]

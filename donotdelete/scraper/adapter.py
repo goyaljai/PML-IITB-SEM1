@@ -372,10 +372,17 @@ def _install_parser_patch() -> None:
         meta = JsMetadata(alliances=alliances, airlines=airlines_meta)
 
         flights = _ffparser.ResultList()
-        kept = skipped = 0
+        kept = skipped = unpriced = 0
         for k in entries:
             try:
                 flight = k[0]
+                # A real Google itinerary can have an empty price offer while
+                # the page says "Price unavailable". This is not malformed
+                # itinerary data and must never become a zero-price fare.
+                offer = k[1][0]
+                if isinstance(offer, list) and (not offer or (len(offer) > 1 and offer[1] is None)):
+                    unpriced += 1
+                    continue
                 price = k[1][0][1]          # the line that crashes upstream
                 typ = flight[0]
                 airlines = flight[1]
@@ -403,6 +410,13 @@ def _install_parser_patch() -> None:
         if skipped:
             log.info("parser patch: kept %d flights, skipped %d malformed entry(ies)",
                      kept, skipped)
+        if unpriced:
+            log.info("Google supplied %d itineraries without prices; kept %d priced itineraries",
+                     unpriced, kept)
+        if unpriced and not kept:
+            raise InvalidFlightResponse(
+                f"Google Flights returned {unpriced} itineraries with prices unavailable"
+            )
         if skipped and not kept:
             raise InvalidFlightResponse(
                 f"Google Flights returned {skipped} flight entries but none could be parsed"

@@ -117,3 +117,11 @@ quota manager required before unattended operation.
 - Shell syntax checks and pip check passed. Tests now include concurrent reservations, persistent exhaustion, missing/corrupt ledger handling, no retry of exhausted quota, per-search direct fallback, wrong/empty fallback rejection and monthly-confirmation safety.
 - Budget-API permission failures mean monthly confirmation remains manual, selected by the user. The fourth account is optional extra capacity; none is configured yet.
 - Original production cron is still running and generating some intermittent direct fares. Therefore no permanent blanket IP ban is claimed. Deployment and Git publication are pending the old wrapper’s clean exit.
+
+## Historical recovery decision
+
+The user confirmed that no historical fare archives or backups exist outside the collector CSVs and logs. Complete historical itinerary backfill is unavailable. Keep the 4,897-query gap manifest and the 14 separately identified historical provider price points; do not relabel current fares or aggregates as old collector observations. This is a documented data limitation, not a pending promise to reconstruct those snapshots.
+
+## Release validation
+
+146 tests pass. The finalized parser replay has all twelve departure and arrival times present, with no duplicate identities or date/horizon mismatches. Credential scans found none of the three API keys in repository files. Dependency consistency and shell syntax checks passed. Local commit/push rehearsal verifies twelve plain-CSV data rows against a temporary filesystem remote.

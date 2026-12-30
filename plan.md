@@ -93,7 +93,8 @@ quota manager required before unattended operation.
 - [x] Bounded sample runner and offline safety tests.
 - [x] Small live CLI sample: 4/4 searches, 12 validated rows, six requests including a canary retry.
 - [x] All three accounts authenticated and each retrieved 57 matching fares. Durable quotas, monthly verification and fallback implemented; regression checks pass.
-- [ ] Reviewed production rollout and GitHub/cron verification.
+- [x] Reviewed production rollout and GitHub code publication.
+- [ ] Observe the next real scheduled cron slice through data publication.
 - [ ] Provenance-preserving historical recovery.
 
 ## Deployment decisions and self-review update
@@ -125,3 +126,12 @@ The user confirmed that no historical fare archives or backups exist outside the
 ## Release validation
 
 146 tests pass. The finalized parser replay has all twelve departure and arrival times present, with no duplicate identities or date/horizon mismatches. Credential scans found none of the three API keys in repository files. Dependency consistency and shell syntax checks passed. Local commit/push rehearsal verifies twelve plain-CSV data rows against a temporary filesystem remote.
+
+## Deployment completed — December 30, 13:04 UTC
+
+- Applied reviewed commits after the old slice wrapper finished cleanly. Pre-deployment data commit: b991d2a93be468c43160f1346e12c95bdf0bb42a.
+- Deployed/published head: b7f0e6088b85779e77c2385d1e537f277c7383f9. Production tests: 146 passed. Local and GitHub heads matched; checkout clean.
+- Backup: /root/pml-flight-deploy-backups/20261230T130431Z, including repository bundle, exact pre-deployment CSV, crontab, credentials and quota state. Deployment verified CSV bytes and cron schedule unchanged.
+- Production canary at 13:05 UTC succeeded on the first attempt using account 1: 57 fares, cheapest INR 6,093. This is a health check, not the scheduled-run acceptance result.
+- Next real cron slice: December 30 at 15:17 UTC (slice 6/8). Continue monitoring through scraper completion, CSV validation, commit and GitHub push; fix any confirmed issue before closing.
+- User authorized bounded partial historical recovery through SerpAPI and accepts explicit unrecoverable gaps. The recovery job is in progress with a maximum of 60 search requests and verified account headroom. Preserve historical aggregate provenance in a separate recovery table.

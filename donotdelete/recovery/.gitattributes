@@ -1,0 +1,2 @@
+# Small audited history supplements are ordinary Git CSVs, like collector data.
+*.csv !filter !diff !merge text

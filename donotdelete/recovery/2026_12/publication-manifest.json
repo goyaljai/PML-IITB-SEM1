@@ -1,0 +1,15 @@
+{
+  "historical_price_points_published": 672,
+  "duplicate_history_identities": 0,
+  "canonical_itinerary_rows_reconstructed": 0,
+  "original_missing_searches": 4897,
+  "new_serpapi_search_request_limit": 60,
+  "source_control_response_additional": 1,
+  "covered_history_dates": [
+    "2026-12-17",
+    "2026-12-30"
+  ],
+  "csv_sha256": "358720cccfbf4f52df38e69d9fab0baa774f62f1d8d2c49eb2a0d8a6e0bb5b9b",
+  "raw_evidence_directory": "/root/pml-flight-recovery/20261230/serpapi-captures",
+  "schema": "Supplementary provider history; does not use or replace collector schema v4"
+}

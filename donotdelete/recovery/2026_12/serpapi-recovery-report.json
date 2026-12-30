@@ -1,0 +1,491 @@
+{
+  "kind": "partial historical aggregate recovery; not canonical itinerary backfill",
+  "target_queries": 60,
+  "completed_targets": 60,
+  "historical_price_points": 658,
+  "canonical_itinerary_rows_written": 0,
+  "requests": [
+    {
+      "origin": "JAI",
+      "destination": "BOM",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b35008d26e019a4a9142e22"
+    },
+    {
+      "origin": "JAI",
+      "destination": "CCU",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b350098d58a7a0a7d10b3b2"
+    },
+    {
+      "origin": "JAI",
+      "destination": "COK",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b35009fd12e2e35c38baddb"
+    },
+    {
+      "origin": "JAI",
+      "destination": "DEL",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3500a7951d732fc1116e24"
+    },
+    {
+      "origin": "JAI",
+      "destination": "HYD",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3500ad16c0e27953aa362f"
+    },
+    {
+      "origin": "JAI",
+      "destination": "IDR",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3500b07d12336cd5d54db3"
+    },
+    {
+      "origin": "JAI",
+      "destination": "IXC",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3500b726e019a23a1363ba"
+    },
+    {
+      "origin": "JAI",
+      "destination": "LKO",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 0,
+      "search_id": "6b3500bf4b95966c932fc4d1"
+    },
+    {
+      "origin": "JAI",
+      "destination": "MAA",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3500c7d23ff8467b3873c2"
+    },
+    {
+      "origin": "JAI",
+      "destination": "PNQ",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3500cb7f832108761e476f"
+    },
+    {
+      "origin": "JAI",
+      "destination": "STV",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3500d38d42f80eb6c02c22"
+    },
+    {
+      "origin": "JAI",
+      "destination": "VTZ",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 0,
+      "search_id": "6b3500d757be5871f15e4418"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BLR",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3500dc677180d9eb45d771"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BLR",
+      "departure_date": "2027-01-01",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3500e5e140f0dea6e29d17"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BLR",
+      "departure_date": "2027-01-02",
+      "status": "fetched",
+      "history_points": 0,
+      "search_id": "6b3500f0ee2318bfc727e858"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BLR",
+      "departure_date": "2027-01-04",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3500f2607e1d237d68cdf3"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BLR",
+      "departure_date": "2027-01-05",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3500f5d928da36fbbbdfb3"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BLR",
+      "departure_date": "2027-01-08",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3500fc12ba365b0d06e5b3"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BLR",
+      "departure_date": "2027-01-11",
+      "status": "fetched",
+      "history_points": 0,
+      "search_id": "6b350100691fe02c850f4d23"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BLR",
+      "departure_date": "2027-01-18",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b350107e7a2a9bb56e1541b"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BLR",
+      "departure_date": "2027-01-21",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b35010b2c7c691908ebd09a"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BLR",
+      "departure_date": "2027-01-24",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b35010edafa5ffe9cdc8717"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BLR",
+      "departure_date": "2027-01-27",
+      "status": "fetched",
+      "history_points": 0,
+      "search_id": "6b350111a6ff7d4e1700d4e6"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BLR",
+      "departure_date": "2027-02-17",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b350119a4e3cf3b42107450"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BLR",
+      "departure_date": "2027-02-20",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b35011ce1beaddb6481fca3"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BLR",
+      "departure_date": "2027-02-23",
+      "status": "fetched",
+      "history_points": 0,
+      "search_id": "6b35011ef1119eb2e9e82ec8"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BLR",
+      "departure_date": "2027-02-26",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3501230f830d3609a10425"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BOM",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b35012d93d35d54836d86d9"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BOM",
+      "departure_date": "2027-01-01",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3501394db6f0e51a6b9314"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BOM",
+      "departure_date": "2027-01-02",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b35014179ac9a80b1cbbf48"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BOM",
+      "departure_date": "2027-01-04",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b350149ee3fba4d4c060ca4"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BOM",
+      "departure_date": "2027-01-05",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b35014f539381c7f49082d2"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BOM",
+      "departure_date": "2027-01-08",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3501522ed123501c107088"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BOM",
+      "departure_date": "2027-01-11",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b35015a2d916a7445ef0b09"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BOM",
+      "departure_date": "2027-01-18",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b35015df29655a12f744b5a"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BOM",
+      "departure_date": "2027-01-21",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3501676114bd2b516f7a28"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BOM",
+      "departure_date": "2027-01-24",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b350169b77a0af28445ce96"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BOM",
+      "departure_date": "2027-01-27",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b35017137a2c6e536c373d1"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BOM",
+      "departure_date": "2027-02-17",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3501782cbc879c8f39d3fc"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BOM",
+      "departure_date": "2027-02-20",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b35017fe3a3e4807ec48a12"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BOM",
+      "departure_date": "2027-02-23",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b350187412f43949dee57b5"
+    },
+    {
+      "origin": "AMD",
+      "destination": "BOM",
+      "departure_date": "2027-02-26",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3501891e760bfe4bdf74de"
+    },
+    {
+      "origin": "AMD",
+      "destination": "CCU",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 0,
+      "search_id": "6b35018c5d4ad58df3c81897"
+    },
+    {
+      "origin": "AMD",
+      "destination": "CCU",
+      "departure_date": "2027-01-01",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3501933c714c7b88d6a302"
+    },
+    {
+      "origin": "AMD",
+      "destination": "CCU",
+      "departure_date": "2027-01-02",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b350196ba7b051889b24300"
+    },
+    {
+      "origin": "AMD",
+      "destination": "CCU",
+      "departure_date": "2027-01-04",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b350199d12e2ea2d21923ef"
+    },
+    {
+      "origin": "AMD",
+      "destination": "CCU",
+      "departure_date": "2027-01-05",
+      "status": "fetched",
+      "history_points": 0,
+      "search_id": "6b35019c1a9d50180626ad47"
+    },
+    {
+      "origin": "AMD",
+      "destination": "CCU",
+      "departure_date": "2027-01-08",
+      "status": "fetched",
+      "history_points": 0,
+      "search_id": "6b3501a4b747aa7c722645c2"
+    },
+    {
+      "origin": "AMD",
+      "destination": "CCU",
+      "departure_date": "2027-01-11",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3501a7e3567a0d82dc3f89"
+    },
+    {
+      "origin": "AMD",
+      "destination": "CCU",
+      "departure_date": "2027-01-18",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3501aa1e04eeeb1dee4db0"
+    },
+    {
+      "origin": "AMD",
+      "destination": "CCU",
+      "departure_date": "2027-01-21",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3501adeb6ec54e562e3770"
+    },
+    {
+      "origin": "AMD",
+      "destination": "CCU",
+      "departure_date": "2027-01-24",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3501b67ec029b3e7b89d35"
+    },
+    {
+      "origin": "AMD",
+      "destination": "CCU",
+      "departure_date": "2027-01-27",
+      "status": "fetched",
+      "history_points": 0,
+      "search_id": "6b3501bf1f3d9a69b74f7768"
+    },
+    {
+      "origin": "AMD",
+      "destination": "CCU",
+      "departure_date": "2027-02-17",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3501c2e1055b52c4502224"
+    },
+    {
+      "origin": "AMD",
+      "destination": "CCU",
+      "departure_date": "2027-02-20",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3501c9d5fd7454f53e3e0a"
+    },
+    {
+      "origin": "AMD",
+      "destination": "CCU",
+      "departure_date": "2027-02-23",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3501ce4a99b7c4a175d227"
+    },
+    {
+      "origin": "AMD",
+      "destination": "CCU",
+      "departure_date": "2027-02-26",
+      "status": "fetched",
+      "history_points": 14,
+      "search_id": "6b3501d225c657be7bf16e8b"
+    },
+    {
+      "origin": "AMD",
+      "destination": "COK",
+      "departure_date": "2026-12-31",
+      "status": "fetched",
+      "history_points": 0,
+      "search_id": "6b3501db8d50e681b6be5375"
+    },
+    {
+      "origin": "AMD",
+      "destination": "COK",
+      "departure_date": "2027-01-01",
+      "status": "fetched",
+      "history_points": 0,
+      "search_id": "6b3501e2e5ed39df35eb9c4d"
+    },
+    {
+      "origin": "AMD",
+      "destination": "COK",
+      "departure_date": "2027-01-02",
+      "status": "fetched",
+      "history_points": 0,
+      "search_id": "6b3501e6eabc4de730151a46"
+    }
+  ],
+  "missing_searches": 4897,
+  "limits": "Original observation times, itinerary ranking, result counts and missing itinerary attributes are not reconstructed"
+}

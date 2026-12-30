@@ -95,7 +95,7 @@ quota manager required before unattended operation.
 - [x] All three accounts authenticated and each retrieved 57 matching fares. Durable quotas, monthly verification and fallback implemented; regression checks pass.
 - [x] Reviewed production rollout and GitHub code publication.
 - [ ] Observe the next real scheduled cron slice through data publication.
-- [ ] Provenance-preserving historical recovery.
+- [x] Available historical recovery published separately; original itinerary gaps documented.
 
 ## Deployment decisions and self-review update
 
@@ -135,3 +135,7 @@ The user confirmed that no historical fare archives or backups exist outside the
 - Production canary at 13:05 UTC succeeded on the first attempt using account 1: 57 fares, cheapest INR 6,093. This is a health check, not the scheduled-run acceptance result.
 - Next real cron slice: December 30 at 15:17 UTC (slice 6/8). Continue monitoring through scraper completion, CSV validation, commit and GitHub push; fix any confirmed issue before closing.
 - User authorized bounded partial historical recovery through SerpAPI and accepts explicit unrecoverable gaps. The recovery job is in progress with a maximum of 60 search requests and verified account headroom. Preserve historical aggregate provenance in a separate recovery table.
+
+## Partial historical recovery completed
+
+Published supplement: donotdelete/recovery/2026_12/provider_price_history.csv, containing 672 unique historical provider price points for December 17–30. Its publication manifest records the CSV hash, source search IDs and limits. Sixty targeted SerpAPI searches plus the earlier control response supplied the history. No canonical itinerary rows were fabricated. The 4,897 original missing-search identities remain in missing-searches.json. All 386 historical priced log entries were checked; none supplied a price missing from the snapshot. Other API options and access limitations are recorded in alternative-source-review.json.

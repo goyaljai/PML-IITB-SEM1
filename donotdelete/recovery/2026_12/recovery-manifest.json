@@ -1,0 +1,88 @@
+{
+  "scope": "full UTC days after December 16 through December 29; December 30 partial excluded from coverage",
+  "snapshot_sha256": "241a60e220642fa9a2322f952bb45a09906425d47f33be2de8f204aa7a8cfd8c",
+  "coverage": [
+    {
+      "utc_run_date": "2026-12-17",
+      "expected_searches": 420,
+      "represented_searches": 30,
+      "missing_searches": 390
+    },
+    {
+      "utc_run_date": "2026-12-18",
+      "expected_searches": 420,
+      "represented_searches": 45,
+      "missing_searches": 375
+    },
+    {
+      "utc_run_date": "2026-12-19",
+      "expected_searches": 420,
+      "represented_searches": 27,
+      "missing_searches": 393
+    },
+    {
+      "utc_run_date": "2026-12-20",
+      "expected_searches": 420,
+      "represented_searches": 42,
+      "missing_searches": 378
+    },
+    {
+      "utc_run_date": "2026-12-21",
+      "expected_searches": 420,
+      "represented_searches": 68,
+      "missing_searches": 352
+    },
+    {
+      "utc_run_date": "2026-12-22",
+      "expected_searches": 420,
+      "represented_searches": 100,
+      "missing_searches": 320
+    },
+    {
+      "utc_run_date": "2026-12-23",
+      "expected_searches": 420,
+      "represented_searches": 22,
+      "missing_searches": 398
+    },
+    {
+      "utc_run_date": "2026-12-24",
+      "expected_searches": 420,
+      "represented_searches": 39,
+      "missing_searches": 381
+    },
+    {
+      "utc_run_date": "2026-12-25",
+      "expected_searches": 420,
+      "represented_searches": 52,
+      "missing_searches": 368
+    },
+    {
+      "utc_run_date": "2026-12-26",
+      "expected_searches": 420,
+      "represented_searches": 29,
+      "missing_searches": 391
+    },
+    {
+      "utc_run_date": "2026-12-27",
+      "expected_searches": 420,
+      "represented_searches": 56,
+      "missing_searches": 364
+    },
+    {
+      "utc_run_date": "2026-12-28",
+      "expected_searches": 420,
+      "represented_searches": 32,
+      "missing_searches": 388
+    },
+    {
+      "utc_run_date": "2026-12-29",
+      "expected_searches": 420,
+      "represented_searches": 21,
+      "missing_searches": 399
+    }
+  ],
+  "total_missing_searches": 4897,
+  "provider_history_rows_extracted": 14,
+  "original_itinerary_observations_backfilled": 0,
+  "limits": "No historical itinerary snapshots available; price-history aggregate exported separately; original production CSV unchanged"
+}

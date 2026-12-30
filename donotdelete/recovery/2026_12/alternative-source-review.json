@@ -1,0 +1,35 @@
+{
+  "checked_sources": [
+    {
+      "provider": "SerpAPI Google Flights",
+      "capability": "Live itineraries and provider historical price_insights.price_history; archive requires prior searches",
+      "source": "https://serpapi.com/blog/scrape-travel-data/",
+      "status": "Using existing authorized access for bounded partial historical aggregate recovery"
+    },
+    {
+      "provider": "Bright Data",
+      "capability": "Live Google Flights HTML and structured scraping",
+      "source": "https://docs.brightdata.com/products/scrapers/google/introduction",
+      "status": "Primary production transport; not a source of original missed snapshots"
+    },
+    {
+      "provider": "OAG",
+      "capability": "Historical airfare observations and configured feeds; access/route/date coverage needs provider confirmation",
+      "source": "https://www.oag.com/airfare-data",
+      "status": "No authorized account or verified free access; no purchase or request made"
+    },
+    {
+      "provider": "Cirium",
+      "capability": "Historical market traffic/fare products; not demonstrated as original Google snapshot replacement",
+      "source": "https://www.cirium.com/data/airline-traffic/",
+      "status": "No authorized account or verified free access; no purchase or request made"
+    },
+    {
+      "provider": "Travelpayouts/Aviasales",
+      "capability": "Cached user search prices; not demonstrated as a dated archive of all original itinerary observations",
+      "source": "https://travelpayouts.github.io/slate/",
+      "status": "No key provided; no requests made"
+    }
+  ],
+  "conclusion": "No verified free alternative reconstructs the missed complete collector observations. Retain partial provider histories with explicit provenance."
+}

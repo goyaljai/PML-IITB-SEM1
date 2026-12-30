@@ -1,5 +1,5 @@
 {
-  "original_rows_preserved": 198975,
+  "original_rows_preserved": 199042,
   "synthetic_rows_validated": 15258,
   "synthetic_queries": 5086,
   "schema_columns": 33,
@@ -10,7 +10,16 @@
   "accounts_validated": 4,
   "monthly_local_cap": 19600,
   "fare_holdout_mape": 0.2453806316736699,
-  "actual_cron_data_commit": "fd184638443b17a7b7730e6bdc012e72c5fcc2e4",
+  "actual_cron_data_commit": "d8dc39eb8469a3f21d959146cf46e20dcd8376e3",
+  "upstream_not_found_service_errors_rejected": true,
   "original_months_june_to_november_git_blobs_unchanged": true,
-  "upstream_not_found_service_errors_rejected": true
+  "latest_observed_cron": "20261230T181705Z",
+  "latest_cron_data_integrity_passed": true,
+  "latest_cron_publication_passed": true,
+  "latest_cron_coverage_gate_passed": false,
+  "latest_cron_searches_with_fares": 24,
+  "latest_cron_searches_attempted": 48,
+  "latest_cron_rows": 67,
+  "source_coverage_remaining_unresolved": true,
+  "next_scheduled_cron_utc": "2026-12-30T21:17:00+00:00"
 }

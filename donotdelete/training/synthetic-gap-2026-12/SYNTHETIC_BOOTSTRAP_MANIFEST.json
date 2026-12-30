@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-12-30T16:09:34.095633+00:00",
+  "created_at_utc": "2026-12-30T18:57:49.881279+00:00",
   "seed": "synthetic-bootstrap-20261230-v1",
   "inputs": {
     "/opt/PML-IITB-SEM1/donotdelete/data/flights_2026_06.csv": {
@@ -27,8 +27,8 @@
       "sha256": "586b01fb0f7fe07d8137cafcae6812208d1eb37b1bfae7b87cb5f77c1b80cce3"
     },
     "/opt/PML-IITB-SEM1/donotdelete/data/flights_2026_12.csv": {
-      "bytes": 3848993,
-      "sha256": "b51df503e2fbeb52363a6192d36b01fc0d317cde0017b3533c3f24cbd0b57bac"
+      "bytes": 3864262,
+      "sha256": "98279890da4cadbd67f7f0e1d27ed86496a7d0b4dd55c4c5c9febd209056d76f"
     },
     "/opt/PML-IITB-SEM1/donotdelete/recovery/2026_12/missing-searches.json": {
       "bytes": 551834,
@@ -53,8 +53,8 @@
       "sha256": "604ce7201f014f4c5d2ad881e4d137de588a63ea61443b8141e8b2095bbde71b"
     },
     "COMBINED_REAL_AND_SYNTHETIC_training_copy.csv": {
-      "bytes": 48561799,
-      "sha256": "291e7acd676ed53f7c19b6cf337ddc29a186fbb42ef680f64806228b369d671d"
+      "bytes": 48577001,
+      "sha256": "16c5000811f3153f47a0b8cfb28a3f3a0017588f57a997641b9283c045d001e2"
     },
     "synthetic_fare_chronological_holdout.csv": {
       "bytes": 75377,
@@ -65,7 +65,7 @@
       "sha256": "af3f8029e7a48698750dd446f164346188c71d0d95dc4d6c4f83b39d00a5cc9f"
     }
   },
-  "real_original_rows": 198975,
+  "real_original_rows": 199042,
   "synthetic_rows": 15258,
   "synthetic_queries": 5086,
   "categories_per_synthetic_query": [

@@ -1,6 +1,6 @@
 # Flight collector repair, recovery and operations plan
 
-Updated 2026-12-30T15:57:13.933240+00:00.
+Updated 2026-12-30T18:58:49.157691+00:00.
 
 ## Scope and current status
 
@@ -31,7 +31,7 @@ retained as explicit gaps, never represented by fabricated production rows.
 - [x] Validate available historical recovery and publish separate quality annotations.
 - [x] Complete and review the separate full-schema synthetic training copy.
 - [x] Enable operator-authorized automatic monthly allowance rollover for four accounts.
-- [ ] Observe the next real four-account slice at18:17UTC through its data push.
+- [x] Observe the actual four-account 18:17 UTC slice through its automatic data push; record degraded coverage.
 - [ ] Resolve remaining Google/provider fare availability; complete coverage is not established.
 
 ## What failed and what was fixed
@@ -73,6 +73,40 @@ both debug and deployed environments. `pip check`, shell syntax, supported LFS
 commands in an isolated Git rehearsal, and whitespace checks passed. The
 follow-up deployment preserved the exact CSV bytes and all crontab entries.
 
+## Observed four-account 18:17 UTC cron
+
+The actual original slice 7/8 ran from 18:17 to 18:57 UTC on December 30.
+Run `20261230T181705Z` attempted all 48 searches: **24 with fares, 24 source
+errors, zero NoFlights; 67 valid rows written, zero dropped**. Fare coverage was
+**50%, below the configured 60% gate**. The existing `commit_below_gate` policy
+correctly published the valid rows despite degraded coverage; exit zero does
+not establish complete data health.
+
+All six horizons succeeded for Surat to Hyderabad, Jaipur, Lucknow and Chennai.
+All six horizons failed for Surat to Indore, Chandigarh, Pune and Visakhapatnam.
+Responses lacked a recognized flight payload or contained itineraries without
+prices. Direct fallback ran for all 24 failed searches and recovered no fares.
+These gaps remain unresolved; no prices or itinerary rows were fabricated in
+the production dataset.
+
+The canary and retries reserved 108 Bright Data requests, distributed across
+accounts 1/2/3/4 as 28/26/28/26. Two separately reserved diagnostic URL-view
+requests also ran during observation without CSV writes; they did not recover
+prices. No counter was reset and no new SerpAPI fare request was made.
+
+The wrapper automatically pushed `d8dc39eb8469a3f21d959146cf46e20dcd8376e3`
+on its first attempt. VPS/GitHub heads matched immediately afterward. The
+post-run audit passed original-prefix preservation, all 33 headers, duplicate,
+row validation, itinerary/date/horizon, category and connection checks. India
+midnight was crossed within the run with consistent query dates. Publication
+and data integrity passed; full coverage and the fare-rate gate failed. No new
+collector regression was identified during this observation.
+
+Evidence: `donotdelete/docs/CRON_ACCEPTANCE_2026_12_30_1817.json`.
+The separate combined training copy was refreshed offline after the wrapper
+finished to include these 67 new real rows; historical synthetic rows remain
+unchanged. No further observation process is left running after this acceptance.
+
 ## Historical recovery: December 16–29 complete UTC run days
 
 The complete window has 5,880 planned searches: 592 represented by priced
@@ -109,8 +143,8 @@ been known at the original forecast time.
 Completed an offline, separately labelled33-column training artifact at
 `donotdelete/training/synthetic-gap-2026-12/`. It contains15,258 syntheticrows
 for 5,086 missingsearches over complete UTC run days December16–29. A combined
-copy preserves all 198,975 originalJune–December rows and adds those generated
-rows, for 214,233 rows total. No production collector CSV was rewritten.
+copy preserves all 199,042 original June–December rows and adds those generated
+rows, for 214,300 rows total. No production collector CSV was rewritten.
 
 Every generated row carries `Data_Source=synthetic-bootstrap`, a synthetic run
 ID and a SYN flight number. A row-level sidecar records templates, exact or
@@ -171,7 +205,7 @@ Flight runtime uses no SerpAPI. All bounded fare-recovery API jobs have ended.
 
 Production code is in the original repository and cron paths. The unused debug checkout is archived in the post-cron backup; no debug code is
 scheduled. The legacy-named private quota directory remains active production state. Original eight UTC times remain 00:17, 03:17, 06:17, 09:17, 12:17,
-15:17, 18:17 and 21:17. The next scheduled slice is 18:17 UTC today.
+15:17, 18:17 and 21:17. The next scheduled slice is 21:17 UTC on December 30 (02:47 IST December 31).
 
 Latest follow-up backup: `/root/pml-flight-deploy-backups/20261230T155452Z-post-cron`. It includes Git bundle, exact
 post-cron CSV, crontab and private quota state. Initial deployment backup is

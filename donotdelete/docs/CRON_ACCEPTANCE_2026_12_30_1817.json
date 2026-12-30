@@ -1,0 +1,214 @@
+{
+  "observed_at_utc": "2026-12-30T18:58:28.216898+00:00",
+  "observation": {
+    "utc": "2026-12-30T18:57:26.143434+00:00",
+    "expected_original_cron_utc": "2026-12-30T18:17:00+00:00",
+    "phase": "original_cron_finished",
+    "minutes_until_start": 0,
+    "quota_reservations": {
+      "account_1": 71,
+      "account_2": 63,
+      "account_3": 63,
+      "account_4": 28
+    },
+    "log": "/opt/PML-IITB-SEM1/donotdelete/logs/cron-slice-7of8-20261230T181701Z.log",
+    "brightdata_attempts": 108,
+    "brightdata_accepted_searches": 25,
+    "direct_fallback_attempts": 24,
+    "direct_fallback_successes": 0,
+    "account_request_counts": {
+      "account_3": 28,
+      "account_1": 28,
+      "account_2": 26,
+      "account_4": 26
+    },
+    "run_id": "20261230T181705Z",
+    "csv_rows_so_far": 67,
+    "recorded_searches_so_far": 24,
+    "summary": {
+      "attempted": "48",
+      "with_fares": "24",
+      "no_flights": "0",
+      "errored": "24",
+      "rows_written": "67",
+      "rows_dropped": "0",
+      "fare_rate_pct": "50.0",
+      "budget_hit": "False"
+    },
+    "exit_code": 0,
+    "push_reported": true,
+    "local_head": "d8dc39eb8469a3f21d959146cf46e20dcd8376e3",
+    "remote_head": "d8dc39eb8469a3f21d959146cf46e20dcd8376e3",
+    "github_head_matches": true
+  },
+  "csv_audit": {
+    "run_id": "20261230T181705Z",
+    "phase": "original_cron_finished",
+    "original_csv_prefix_preserved": true,
+    "schema_headers_unchanged": true,
+    "rows": 67,
+    "searches": 24,
+    "expected_searches": 48,
+    "missing_searches": [
+      [
+        "STV",
+        "IDR",
+        "1"
+      ],
+      [
+        "STV",
+        "IDR",
+        "14"
+      ],
+      [
+        "STV",
+        "IDR",
+        "3"
+      ],
+      [
+        "STV",
+        "IDR",
+        "30"
+      ],
+      [
+        "STV",
+        "IDR",
+        "60"
+      ],
+      [
+        "STV",
+        "IDR",
+        "7"
+      ],
+      [
+        "STV",
+        "IXC",
+        "1"
+      ],
+      [
+        "STV",
+        "IXC",
+        "14"
+      ],
+      [
+        "STV",
+        "IXC",
+        "3"
+      ],
+      [
+        "STV",
+        "IXC",
+        "30"
+      ],
+      [
+        "STV",
+        "IXC",
+        "60"
+      ],
+      [
+        "STV",
+        "IXC",
+        "7"
+      ],
+      [
+        "STV",
+        "PNQ",
+        "1"
+      ],
+      [
+        "STV",
+        "PNQ",
+        "14"
+      ],
+      [
+        "STV",
+        "PNQ",
+        "3"
+      ],
+      [
+        "STV",
+        "PNQ",
+        "30"
+      ],
+      [
+        "STV",
+        "PNQ",
+        "60"
+      ],
+      [
+        "STV",
+        "PNQ",
+        "7"
+      ],
+      [
+        "STV",
+        "VTZ",
+        "1"
+      ],
+      [
+        "STV",
+        "VTZ",
+        "14"
+      ],
+      [
+        "STV",
+        "VTZ",
+        "3"
+      ],
+      [
+        "STV",
+        "VTZ",
+        "30"
+      ],
+      [
+        "STV",
+        "VTZ",
+        "60"
+      ],
+      [
+        "STV",
+        "VTZ",
+        "7"
+      ]
+    ],
+    "unexpected_searches": [],
+    "duplicate_row_identities": 0,
+    "validation_errors": {},
+    "categories": {
+      "Best": 24,
+      "Cheapest": 24,
+      "Median": 19
+    },
+    "summary": {
+      "attempted": "48",
+      "with_fares": "24",
+      "no_flights": "0",
+      "errored": "24",
+      "rows_written": "67",
+      "rows_dropped": "0",
+      "fare_rate_pct": "50.0",
+      "budget_hit": "False"
+    },
+    "account_requests": {
+      "account_3": 28,
+      "account_1": 28,
+      "account_2": 26,
+      "account_4": 26
+    },
+    "github_head_matches": true,
+    "passed": false,
+    "data_integrity_passed": true,
+    "publication_passed": true,
+    "coverage_gate_passed": false,
+    "full_search_coverage": false,
+    "operational_checks_passed": false
+  },
+  "india_booking_date_rows": {
+    "2026-12-30": 17,
+    "2026-12-31": 50
+  },
+  "quota_note": "108 scheduled canary/search/retry reservations; two additional bounded diagnostic requests were separately reserved in the same persistent ledger during observation. No usage reset.",
+  "interpretation": "Data integrity and GitHub publication passed. Fare coverage failed the configured 60 percent gate: 24 of 48 searches returned fares. Existing commit_below_gate policy preserves valid rows and returns zero; process success is not full data health.",
+  "next_original_cron_utc": "2026-12-30T21:17:00+00:00",
+  "next_original_cron_india": "2026-12-31T02:47:00+05:30"
+}

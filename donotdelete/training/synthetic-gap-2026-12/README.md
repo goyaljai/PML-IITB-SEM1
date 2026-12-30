@@ -14,7 +14,7 @@ code, cron, credentials, or API was changed or accessed for generation.
 - `SYNTHETIC_ONLY_gap_row_provenance.csv`: one record per generated row. Includes
   original template file/line, date evidence, fare method, provider identifier
   when applicable, and indicative fare intervals.
-- `COMBINED_REAL_AND_SYNTHETIC_training_copy.csv`: 214,233 rows: 198,975 original
+- `COMBINED_REAL_AND_SYNTHETIC_training_copy.csv`: 214,300 rows: 199,042 original
   June–December rows followed by 15,258 generated rows. Original fields,
   blanks, and order were preserved exactly by CSV dictionary round-trip.
 - `UNVERIFIED_ORIGINAL_NoFlights_gap_flags.csv`: the 202 unverified original

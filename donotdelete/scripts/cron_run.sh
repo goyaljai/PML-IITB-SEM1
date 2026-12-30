@@ -129,8 +129,8 @@ if ! git pull --rebase --autostash origin main --quiet; then
   git rebase --abort 2>/dev/null || true
   exit 5
 fi
-git lfs install --local --quiet || true
-git lfs pull --quiet || true
+git lfs install --local || echo "WARN: Git LFS setup failed; continuing with local data"
+git lfs pull || echo "WARN: Git LFS pull failed; continuing with local data"
 
 # ── 5) Run the scraper ──────────────────────────────────────────────────────
 echo "--- scraper begin ---"

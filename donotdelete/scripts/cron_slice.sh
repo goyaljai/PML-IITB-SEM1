@@ -135,8 +135,8 @@ if git fetch origin main --quiet; then
 else
   echo "WARN: git fetch failed (origin unreachable?) — scraping anyway, will retry push later"
 fi
-git lfs install --local --quiet || true
-git lfs pull --quiet || true
+git lfs install --local || echo "WARN: Git LFS setup failed; continuing with local data"
+git lfs pull || echo "WARN: Git LFS pull failed; continuing with local data"
 
 # ── 5) Run the scraper for this slice ───────────────────────────────────────
 echo "--- scraper begin (slice ${SLICE_I}/${SLICE_N}) ---"

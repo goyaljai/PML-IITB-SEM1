@@ -5,11 +5,12 @@
   "schema_columns": 33,
   "source_files_modified": false,
   "cron_schedule_unchanged": true,
-  "tests_passed": 158,
+  "tests_passed": 160,
   "month_rollover_policy": "operator_assumed_monthly_free",
   "accounts_validated": 4,
   "monthly_local_cap": 19600,
   "fare_holdout_mape": 0.2453806316736699,
   "actual_cron_data_commit": "fd184638443b17a7b7730e6bdc012e72c5fcc2e4",
-  "original_months_june_to_november_git_blobs_unchanged": true
+  "original_months_june_to_november_git_blobs_unchanged": true,
+  "upstream_not_found_service_errors_rejected": true
 }

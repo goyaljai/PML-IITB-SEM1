@@ -179,6 +179,19 @@ def test_fallback_does_not_accept_wrong_or_empty_result(tmp_path,monkeypatch,bad
         assert not isinstance(error.value,adapter.FlightsNotFound)
 
 
+@pytest.mark.parametrize('provider,verify', [('brightdata',False), ('direct',True)])
+def test_upstream_not_found_service_error_cannot_become_no_flights(tmp_path,monkeypatch,provider,verify):
+    from fast_flights import FlightsNotFound as UpstreamNotFound
+    monkeypatch.setattr(adapter,'_install_parser_patch',lambda:None)
+    failure=UpstreamNotFound('no flights found; received error')
+    with patch('scraper.brightdata.search',side_effect=failure),patch('fast_flights.get_flights',side_effect=failure):
+        with pytest.raises(adapter.InvalidFlightResponse):
+            adapter.search_flights(origin='BOM',destination='DEL',date_str='2027-01-06',
+                fetch_provider=provider,verify_identity=verify,max_attempts=1,
+                brightdata_credentials=tmp_path/'secret',brightdata_quota_db=tmp_path/'ledger',
+                sleep_fn=lambda _:None)
+
+
 def test_month_confirmation_never_erases_existing_usage(tmp_path,monkeypatch):
     import importlib.util
     import sys

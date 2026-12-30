@@ -17,7 +17,7 @@ retained as explicit gaps, never represented by fabricated production rows.
 ## Completed work
 
 - [x] Isolated diagnosis and review of the original parser, pipeline and cron flow.
-- [x] Parser guards for generic, malformed, service-error and unpriced responses.
+- [x] Parser guards for generic, malformed, service-error and unpriced responses, including upstream NotFound exceptions used for service errors.
 - [x] Include Top flights before Other flights, preserving Google's ordering.
 - [x] Decode Google's omitted zero hour correctly; preserve unknown external times.
 - [x] Capture query time once so dates/horizons stay consistent across midnight/New Year.
@@ -159,7 +159,7 @@ Under the user's assumptions of recurring credits, stable service and valid
 keys, routine scheduling, rotation, month rollover, retries/fallback, validation,
 append and GitHub publication are automatic for 1–2 years without a fixed year
 limit. This is not a guarantee of complete fare coverage: source failures remain
-explicit gaps. Final runtime regression suite:158 tests passed; dependency and
+explicit gaps. Final runtime regression suite:160 tests passed; dependency and
 shell checks passed. See `donotdelete/docs/BRIGHTDATA_OPERATIONS.md` for the
 procedure and optional manual balance/policy adjustment.
 

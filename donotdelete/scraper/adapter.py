@@ -4,10 +4,9 @@ fast-flights adapter.
 Wraps the third-party ``fast_flights`` package behind a tight, normalised
 interface that the rest of the pipeline talks to. The goals:
 
-  * **One library, no fallbacks.** v3 had three sources; v4 has one (fast-flights,
-    pinned to "latest" via the cron's pre-run ``pip install --upgrade``). If
-    fast-flights breaks, the run exits red — silent fallback to a different
-    library would mask the breakage and let bad data in.
+  * **One parser, two transports.** The regression-tested fast-flights version
+    parses Google responses fetched through Bright Data or the original direct
+    path. Transport fallback retains response and itinerary-identity checks.
   * **Retries with backoff and jitter.** Transient errors (network blip, an
     intermittent Google rate-limit response) get up to N retries with
     exponential backoff. Persistent errors propagate.
@@ -527,12 +526,23 @@ def search_flights(
                             raise InvalidFlightResponse("Direct fallback returned an unverified empty result")
                         validate_itineraries(q, result)
         except _FfNotFound as e:
-            last_empty = True
-            last_exc = FlightsNotFound(f"{origin}→{destination} {date_str}: {e}")
-            log.warning(
-                "fast-flights NOT_FOUND attempt %d/%d: %s→%s on %s",
-                attempt, max_attempts, origin, destination, date_str,
-            )
+            # Upstream also uses this exception for errorHasStatus responses.
+            # Strict production transports cannot verify an empty itinerary's
+            # identity, so never turn this exception into an absence-of-supply row.
+            if fetch_provider == "brightdata" or verify_identity:
+                last_empty = False
+                last_exc = InvalidFlightResponse("Google Flights reported an unverified empty or service-error response")
+                log.warning(
+                    "fast-flights unverified empty/error attempt %d/%d: %s→%s on %s",
+                    attempt, max_attempts, origin, destination, date_str,
+                )
+            else:
+                last_empty = True
+                last_exc = FlightsNotFound(f"{origin}→{destination} {date_str}: {e}")
+                log.warning(
+                    "fast-flights NOT_FOUND attempt %d/%d: %s→%s on %s",
+                    attempt, max_attempts, origin, destination, date_str,
+                )
         except APITimeout as e:
             last_empty = False
             last_exc = e

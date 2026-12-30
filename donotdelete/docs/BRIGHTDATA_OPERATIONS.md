@@ -104,7 +104,7 @@ The real December 30 15:17 UTC slice used the main collector, wrote 91 validated
 rows from 33 of 48 queries and pushed automatically. It used the three accounts
 available then. The fourth account subsequently passed a one-request production
 adapter validation with 57 matching fares. The final quota/renewal regression suite
-has 158 passing tests, including New Year rollover without resetting old usage.
+has 160 passing tests, including New Year rollover without resetting old usage.
 
 All 33 CSV columns remain in their original order. August's Git blob is unchanged.
 Existing collected rows are preserved. Recovered provider histories and labelled

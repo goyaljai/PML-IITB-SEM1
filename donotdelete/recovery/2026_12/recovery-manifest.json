@@ -1,7 +1,13 @@
 {
-  "scope": "full UTC days after December 16 through December 29; December 30 partial excluded from coverage",
+  "scope": "Full UTC days December 16 through December 29; December 30 partial excluded",
   "snapshot_sha256": "241a60e220642fa9a2322f952bb45a09906425d47f33be2de8f204aa7a8cfd8c",
   "coverage": [
+    {
+      "utc_run_date": "2026-12-16",
+      "expected_searches": 420,
+      "represented_searches": 231,
+      "missing_searches": 189
+    },
     {
       "utc_run_date": "2026-12-17",
       "expected_searches": 420,
@@ -81,8 +87,8 @@
       "missing_searches": 399
     }
   ],
-  "total_missing_searches": 4897,
-  "provider_history_rows_extracted": 14,
+  "total_missing_searches": 5086,
+  "provider_history_rows_extracted": 720,
   "original_itinerary_observations_backfilled": 0,
   "limits": "No historical itinerary snapshots available; price-history aggregate exported separately; original production CSV unchanged"
 }

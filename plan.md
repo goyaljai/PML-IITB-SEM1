@@ -139,3 +139,7 @@ The user confirmed that no historical fare archives or backups exist outside the
 ## Partial historical recovery completed
 
 Published supplement: donotdelete/recovery/2026_12/provider_price_history.csv, containing 672 unique historical provider price points for December 17–30. Its publication manifest records the CSV hash, source search IDs and limits. Sixty targeted SerpAPI searches plus the earlier control response supplied the history. No canonical itinerary rows were fabricated. The 4,897 original missing-search identities remain in missing-searches.json. All 386 historical priced log entries were checked; none supplied a price missing from the snapshot. Other API options and access limitations are recorded in alternative-source-review.json.
+
+## Recovery scope extended to the onset day
+
+Re-extracted already saved responses to include December 16: 720 unique historical provider price points covering December 16–30, without additional API calls. The full-day gap audit now includes December 16–29 and records 5086 missing queries. December 30 remains partial and excluded. Earlier 672-point/4,897-gap figures applied to the narrower December 17 onward scope. Publication manifest and README reflect the expanded scope.
